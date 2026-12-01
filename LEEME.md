@@ -19,4 +19,4 @@ Ejecuta migrate también cuando uses tu propia base de datos: esta versión inco
 Ver CAMBIOS_PERFILES.md para reglas, límites y archivos que deben integrar.
 Al compartir el proyecto, excluye .venv, __pycache__, .env y .git. Conserva db.sqlite3, las migraciones, las plantillas y los archivos estáticos.
 
-Diseño y recursos: ver DISENO_DRACOGAMER.md.
+Diseño y recursos: ver DISENO_DRACOGAMER.md. :D
