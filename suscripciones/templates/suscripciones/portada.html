@@ -85,20 +85,11 @@
     </div>
   </section>
 
-  <section class="final" aria-labelledby="titulo-final">
-    <h2 id="titulo-final">¿Listo para volar con Chimuelo?</h2>
-    <p>Crea tu cuenta y elige tu plan, o entra si ya eres parte.</p>
-    <div class="heroe-acciones">
-      <a class="btn btn-luz btn-grande" href="{% url 'Register' %}?next={% filter urlencode:'' %}{% url 'suscripciones:planes' %}{% endfilter %}">Crear mi cuenta</a>
-      <a class="btn btn-borde btn-grande" href="{% url 'Login' %}">Iniciar sesión</a>
-    </div>
-  </section>
 </main>
 
 <footer class="pie">
   <div class="contenedor pie-grid">
     <p>DreamWorks streaming · Proyecto académico de Programación Back End</p>
-    <p><a href="{% url 'Login' %}">Iniciar sesión</a> &nbsp; <a href="#planes">Planes</a> &nbsp; <a href="{% url 'Register' %}">Crear cuenta</a></p>
   </div>
 </footer>
 {% endblock %}

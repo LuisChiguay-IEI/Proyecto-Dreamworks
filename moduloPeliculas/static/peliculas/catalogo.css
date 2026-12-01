@@ -1088,3 +1088,10 @@ footer {
 .nav nav a.admin-nav-action:hover {
     box-shadow: 0 0 22px #89d7ff, inset 0 0 10px #d0efffaa
 }
+/* Celular: el menú queda en una sola fila deslizable */
+@media (max-width: 700px) {
+    .nav { flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px 16px }
+    .nav nav { width: 100%; flex-wrap: nowrap; justify-content: flex-start; gap: 18px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch }
+    .nav nav::-webkit-scrollbar { display: none }
+    .nav nav > * { flex: none; white-space: nowrap }
+}
