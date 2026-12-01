@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DreamWorks · Catálogo de películas</title>
-  <link rel="stylesheet" href="{% static 'peliculas/catalogo.css' %}?v=vivo-25">
+  <link rel="stylesheet" href="{% static 'peliculas/catalogo.css' %}?v=chips-26">
   <script src="{% static 'peliculas/catalogo.js' %}?v=vivo-1" defer></script>
 </head>
 <body>
@@ -14,7 +14,7 @@
     <header class="nav">
       <a class="logo" href="{% url 'peliculas:catalogo' %}" aria-label="DreamWorks, inicio">☾ <span>DreamWorks</span></a>
       <nav aria-label="Navegación principal">
-        <a href="{% url 'peliculas:catalogo' %}" class="nav-active">Inicio</a>
+        <a href="{% url 'peliculas:catalogo' %}" class="nav-active" aria-current="page">Inicio</a>
         <a href="#explorar">Películas</a>
         <a href="{% url 'suscripciones:planes' %}">Mi suscripción</a>
         {% if user.is_authenticated %}
