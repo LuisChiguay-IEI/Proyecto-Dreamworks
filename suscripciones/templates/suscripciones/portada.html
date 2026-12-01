@@ -94,10 +94,6 @@
           <summary><span>¿Puedo cancelar?</span><span class="faq-icono" aria-hidden="true"></span></summary>
           <div class="faq-cuerpo"><p>Sí. Cancelas la renovación desde tu suscripción y mantienes el acceso hasta el último día pagado.</p></div>
         </details>
-        <details>
-          <summary><span>¿Se cobra dinero real?</span><span class="faq-icono" aria-hidden="true"></span></summary>
-          <div class="faq-cuerpo"><p>No. Este es un proyecto académico que usa el ambiente de pruebas de Transbank.</p></div>
-        </details>
       </div>
     </div>
   </section>
@@ -119,18 +115,26 @@
     document.getElementById('volver-arriba').addEventListener('click', function (e) {
       e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' });
     });
-    // Preguntas frecuentes: abren y cierran con animación suave, una a la vez,
-    // y en computador se cierran solas al quitar el mouse.
+    // Preguntas frecuentes: abren y cierran con animación suave, una a la vez.
+    // Una pregunta abierta se cierra sola después de un rato (no mientras el mouse está encima).
     var preguntas = [].slice.call(document.querySelectorAll('.faq details'));
     var suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var conMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var ESPERA = 12000; // milisegundos
+    function programarCierre(d) {
+      clearTimeout(d._reloj);
+      d._reloj = setTimeout(function () {
+        if (d.matches(':hover')) programarCierre(d); else cerrar(d);
+      }, ESPERA);
+    }
     function abrir(d) {
       d.open = true;
       var c = d.querySelector('.faq-cuerpo');
       if (suave) c.animate([{ height: '0px', opacity: 0 }, { height: c.scrollHeight + 'px', opacity: 1 }],
                            { duration: 380, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      programarCierre(d);
     }
     function cerrar(d) {
+      clearTimeout(d._reloj);
       if (!d.open || d.dataset.cerrando) return;
       var c = d.querySelector('.faq-cuerpo');
       if (!suave) { d.open = false; return; }
@@ -147,7 +151,6 @@
         preguntas.forEach(function (otra) { if (otra !== d) cerrar(otra); });
         abrir(d);
       });
-      if (conMouse) d.addEventListener('mouseleave', function () { cerrar(d); });
     });
     var pista = document.getElementById('ranking');
     document.querySelectorAll('[data-mover]').forEach(function (b) {
