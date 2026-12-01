@@ -1149,7 +1149,7 @@ footer {
 }
 
 /* ---------- Bloque de perfil ---------- */
-.nav nav { margin-left: auto; justify-content: flex-start }
+.nav nav { margin-inline: auto; justify-content: flex-start }
 .perfil-nav { flex: none; display: flex; align-items: center; gap: 12px; padding-left: 18px; margin-left: 6px; border-left: 1px solid #a8d6ff30 }
 .perfil-avatar {
     position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%;
