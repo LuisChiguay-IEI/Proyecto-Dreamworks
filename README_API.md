@@ -2,6 +2,19 @@
 
 Evaluación N° 4 · Programación Back End · Integrantes: Tomás Aránguiz y Luis Chiguay
 
+## Enlaces para revisar
+
+| Qué | Enlace |
+|---|---|
+| Sitio web | https://proyecto-dreamworks.onrender.com |
+| **API REST (navegable)** | https://proyecto-dreamworks.onrender.com/api/ |
+| Planes (JSON) | https://proyecto-dreamworks.onrender.com/api/planes/ |
+| Películas (JSON) | https://proyecto-dreamworks.onrender.com/api/peliculas/ |
+| Obtener token JWT | `POST` https://proyecto-dreamworks.onrender.com/api/token/ |
+| Repositorio | https://github.com/LuisChiguay-IEI/Proyecto-Dreamworks |
+
+La primera visita puede tardar unos 50 segundos: el plan gratis de Render apaga el servicio cuando nadie lo usa.
+
 API REST hecha con **Django REST Framework** para la plataforma de streaming DreamWorks: catálogo de películas, reseñas y **suscripciones mensuales pagadas con Webpay Plus**.
 
 | Requisito de la pauta | Cómo se cumple |
