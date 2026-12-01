@@ -82,7 +82,16 @@ def ir_a_webpay(request, token):
     Webpay en otra pestaña. El estado del pago se actualiza solo (ver pago_estado).
     """
     pago = get_object_or_404(Pago.objects.select_related('suscripcion__plan'), token=token)
+    if pago.estado != 'iniciado':
+        # Ya terminó: se muestra directamente el resultado.
+        return redirect('suscripciones:webpay_resultado', token=token)
     return render(request, 'suscripciones/pago.html', {'pago': pago, 'tiene_acceso': tiene_acceso(request.user)})
+
+
+def resultado_pago(request, token):
+    """Resultado de un pago ya procesado (la página de pago se transforma en esta)."""
+    pago = get_object_or_404(Pago.objects.select_related('suscripcion__plan'), token=token)
+    return render(request, 'suscripciones/resultado.html', {'pago': pago, 'tiene_acceso': tiene_acceso(request.user)})
 
 
 def pago_estado(request, token):
@@ -101,7 +110,9 @@ def pago_estado(request, token):
 def webpay_retorno(request):
     datos = request.POST if request.method == 'POST' else request.GET
     pago = services.procesar_retorno(datos)
-    return render(request, 'suscripciones/resultado.html', {'pago': pago, 'tiene_acceso': tiene_acceso(request.user)})
+    return render(request, 'suscripciones/resultado.html', {
+        'pago': pago, 'tiene_acceso': tiene_acceso(request.user), 'desde_webpay': True,
+    })
 
 
 @login_required

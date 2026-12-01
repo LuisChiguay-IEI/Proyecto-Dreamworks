@@ -14,7 +14,6 @@
       {% if pago.tarjeta %}<dt>Tarjeta</dt><dd>terminada en {{ pago.tarjeta }}</dd>{% endif %}
     </dl>
     <a class="btn btn-luz" href="{% url 'peliculas:catalogo' %}">Empezar a ver</a>
-    <p class="checkout-nota" style="margin-top:16px">Si abriste Webpay en otra pestaña, ya puedes cerrar esta: la página de pago de DreamWorks también se actualizó.</p>
   {% elif pago and pago.estado == 'anulado' %}
     <div class="sello sello-no" aria-hidden="true">×</div>
     <h1>Cancelaste el pago</h1>
@@ -31,5 +30,25 @@
     <p>El enlace no corresponde a ningún pago. Revisa tus pagos en la página de planes.</p>
     <a class="btn btn-luz" href="{% url 'suscripciones:planes' %}">Ir a los planes</a>
   {% endif %}
+  {% if desde_webpay and pago %}<p class="checkout-nota aviso-pestana" id="aviso-pestana" hidden>Volviendo a DreamWorks…</p>{% endif %}
 </section>
 {% endblock %}
+{% block js %}{% if desde_webpay and pago %}
+<script>
+(function () {
+  // Esta pestaña es la de Webpay: avisa a la página de pago de DreamWorks y se cierra.
+  var datos = { token: '{{ pago.token|escapejs }}', estado: '{{ pago.estado|escapejs }}' };
+  if ('BroadcastChannel' in window) new BroadcastChannel('dreamworks-pagos').postMessage(datos);
+  try { if (window.opener && !window.opener.closed) window.opener.postMessage(datos, location.origin); } catch (e) {}
+  if (window.name === 'webpay' || window.opener) {
+    var aviso = document.getElementById('aviso-pestana');
+    aviso.hidden = false;
+    setTimeout(function () {
+      window.close();
+      // Si el navegador no deja cerrarla, se queda como página de resultado.
+      setTimeout(function () { aviso.textContent = 'Ya puedes cerrar esta pestaña: DreamWorks se actualizó en la otra.'; }, 400);
+    }, 1200);
+  }
+})();
+</script>
+{% endif %}{% endblock %}

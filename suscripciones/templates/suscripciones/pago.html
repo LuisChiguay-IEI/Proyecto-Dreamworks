@@ -7,7 +7,7 @@
   <p>Webpay se abre en otra pestaña. Esta página se actualiza sola cuando termines de pagar.</p>
 </div>
 
-<div class="checkout" data-estado-url="{% url 'suscripciones:webpay_estado' pago.token %}" data-estado="{{ pago.estado }}">
+<div class="checkout" data-estado-url="{% url 'suscripciones:webpay_estado' pago.token %}" data-estado="{{ pago.estado }}" data-token="{{ pago.token }}" data-resultado-url="{% url 'suscripciones:webpay_resultado' pago.token %}">
   <section class="checkout-resumen" aria-labelledby="titulo-resumen">
     <h2 id="titulo-resumen">Resumen</h2>
     <dl class="resumen-lista">
@@ -30,7 +30,7 @@
       <li id="paso-3">Vuelve a esta pestaña: <strong>se actualiza sola</strong>.</li>
     </ol>
 
-    <form id="form-webpay" method="post" action="{{ pago.url_webpay }}" target="_blank" rel="opener">
+    <form id="form-webpay" method="post" action="{{ pago.url_webpay }}" target="webpay">
       <input type="hidden" name="token_ws" value="{{ pago.token }}">
       <button type="submit" class="btn btn-luz btn-ancho btn-grande" id="boton-webpay">Abrir Webpay en otra pestaña</button>
     </form>
@@ -91,17 +91,13 @@
     estadoBox.dataset.estado = datos.estado;
     if (datos.estado === 'iniciado') return;
     clearInterval(reloj);
-    formWebpay.hidden = true;
+    // El pago terminó: esta página se transforma en la de resultado.
     if (datos.estado === 'aprobado') {
       titulo.textContent = '¡Pago aprobado!';
-      detalle.textContent = 'Tu suscripción está activa hasta el ' + datos.acceso_hasta + '.';
-      document.getElementById('boton-catalogo').hidden = false;
+      detalle.textContent = 'Preparando tu bienvenida…';
       paso(4);
-    } else {
-      titulo.textContent = datos.estado === 'anulado' ? 'Cancelaste el pago' : 'El pago no fue aprobado';
-      detalle.textContent = 'No se hizo ningún cargo. Puedes intentarlo de nuevo.';
-      document.getElementById('boton-reintentar').hidden = false;
     }
+    setTimeout(function () { window.location.replace(caja.dataset.resultadoUrl); }, datos.estado === 'aprobado' ? 700 : 0);
   }
 
   function consultar() {
@@ -110,17 +106,27 @@
   }
 
   formWebpay.addEventListener('submit', function () {
+    // Se abre Webpay en una ventana creada por la página, para poder cerrarla al terminar.
+    window.open('', 'webpay');
     paso(2);
     titulo.textContent = 'Webpay está abierto en otra pestaña';
-    detalle.textContent = 'Paga allí con la tarjeta de prueba. Te avisaremos aquí apenas termine.';
+    detalle.textContent = 'Paga allí con la tarjeta de prueba. Al terminar volverás aquí solo.';
     clearInterval(reloj);
     reloj = setInterval(consultar, 3000);
+  });
+  // Aviso inmediato desde la pestaña de Webpay cuando el pago termina.
+  if ('BroadcastChannel' in window) {
+    new BroadcastChannel('dreamworks-pagos').onmessage = function (e) {
+      if (e.data && e.data.token === caja.dataset.token) { window.focus(); consultar(); }
+    };
+  }
+  window.addEventListener('message', function (e) {
+    if (e.origin === location.origin && e.data && e.data.token === caja.dataset.token) { window.focus(); consultar(); }
   });
   // Al volver a esta pestaña, revisar al tiro.
   window.addEventListener('focus', consultar);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) consultar(); });
 
-  mostrar({ estado: caja.dataset.estado, acceso_hasta: '{{ pago.suscripcion.fecha_fin|date:"d-m-Y" }}' });
 })();
 </script>
 {% endblock %}
