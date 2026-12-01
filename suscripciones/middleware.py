@@ -16,7 +16,7 @@ from .models import Suscripcion
 RUTAS_LIBRES = (
     '/static/', '/media/', '/api/', '/admin/',
     '/planes/', '/pagos/', '/suscripcion/',
-    '/Login/', '/Register/', '/Logout/', '/Invitado/',
+    '/Login/', '/Register/', '/Logout/', '/Invitado/', '/favicon.ico',
 )
 
 
