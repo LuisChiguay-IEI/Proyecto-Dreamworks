@@ -1,1 +1,22 @@
-{% extends "componentes/header.html" %}{% block body_class %}page-access{% endblock %}{% block content %}<section class="auth"><h1>Registrarse</h1><form method="post">{% csrf_token %}{% if request.GET.next %}<input type="hidden" name="next" value="{{ request.GET.next }}">{% endif %}{{ form.as_p }}<button>Registrarse</button></form><p><a href="{% url 'Login' %}{% if request.GET.next %}?next={{ request.GET.next|urlencode }}{% endif %}">Ya tengo cuenta</a></p></section>{% endblock %}
+{% extends 'suscripciones/base.html' %}
+{% block titulo %}Crear cuenta{% endblock %}
+{% block barra_visitante %}<a class="btn btn-luz btn-chico" href="{% url 'Login' %}">Iniciar sesión</a>{% endblock %}
+{% block contenido %}
+<div class="acceso">
+  <section class="acceso-panel" aria-labelledby="titulo-registro">
+    <h1 id="titulo-registro">Crea tu cuenta</h1>
+    <p>Después eliges tu plan y pagas con Webpay.</p>
+    {% if form.non_field_errors %}<ul class="errores">{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+    <form method="post" novalidate>{% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.GET.next|default:request.POST.next|default:'/planes/' }}">
+      <div class="campo"><label for="{{ form.correo.id_for_label }}">Correo electrónico</label>{{ form.correo }}{{ form.correo.errors }}</div>
+      <div class="campo"><label for="{{ form.usuario.id_for_label }}">Nombre de usuario</label>{{ form.usuario }}{{ form.usuario.errors }}</div>
+      <div class="campo"><label for="{{ form.rut.id_for_label }}">RUT (opcional)</label>{{ form.rut }}{{ form.rut.errors }}</div>
+      <div class="campo"><label for="{{ form.password.id_for_label }}">Contraseña</label>{{ form.password }}{{ form.password.errors }}</div>
+      <div class="campo"><label for="{{ form.password_2.id_for_label }}">Repite la contraseña</label>{{ form.password_2 }}{{ form.password_2.errors }}</div>
+      <button class="btn btn-luz btn-ancho" type="submit">Crear cuenta</button>
+    </form>
+    <p class="acceso-pie">¿Ya tienes cuenta? <a href="{% url 'Login' %}">Inicia sesión</a></p>
+  </section>
+</div>
+{% endblock %}

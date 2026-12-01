@@ -1,7 +1,7 @@
 {% load static %}
 <!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}Centro de ayuda DreamWorks{% endblock %}</title>
-<link rel="stylesheet" href="{% static 'draco/fonts.css' %}"><link rel="stylesheet" href="{% static 'app.css' %}?v=peliculas-21"><link rel="stylesheet" href="{% static 'draco.css' %}?v=peliculas-21">{% block links %}{% endblock %}</head>
+<link rel="stylesheet" href="{% static 'draco/fonts.css' %}"><link rel="stylesheet" href="{% static 'app.css' %}?v=peliculas-21"><link rel="stylesheet" href="{% static 'draco.css' %}?v=webp-22">{% block links %}{% endblock %}</head>
 <body class="theme-{% if user.is_authenticated %}{{ user.tema }}{% else %}cliente{% endif %} {% block body_class %}{% endblock %}">
 {% include 'componentes/ambiente.html' %}
 {% if request.resolver_match.url_name != "index" %}<header><nav aria-label="Navegación principal">{% if request.resolver_match.url_name != "index" %}<a class="brand" href="{% url 'index' %}"><span class="dragon-seal"><img src="{% static 'draco/logo-chimuelo.jpg' %}" alt="Chimuelo"></span><span class="brand-type">CENTRO DE AYUDA<small>DREAMWORKS</small></span></a>{% endif %}

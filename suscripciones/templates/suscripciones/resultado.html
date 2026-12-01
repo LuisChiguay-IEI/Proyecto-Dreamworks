@@ -2,32 +2,33 @@
 {% load humanize %}
 {% block titulo %}Resultado del pago{% endblock %}
 {% block contenido %}
-<section class="resultado">
+<section class="tarjeta-centro" aria-live="polite">
   {% if pago and pago.estado == 'aprobado' %}
-    <p class="eyebrow">PAGO APROBADO</p>
+    <div class="sello sello-ok" aria-hidden="true">✓</div>
     <h1>¡Bienvenido al plan {{ pago.suscripcion.plan.nombre }}!</h1>
     <p>Tu suscripción está activa hasta el <strong>{{ pago.suscripcion.fecha_fin|date:"j \d\e F \d\e Y" }}</strong>.</p>
     <dl class="comprobante">
       <dt>Orden de compra</dt><dd>{{ pago.orden_compra }}</dd>
       <dt>Monto</dt><dd>${{ pago.monto|intcomma }}</dd>
       <dt>Código de autorización</dt><dd>{{ pago.codigo_autorizacion }}</dd>
-      {% if pago.tarjeta %}<dt>Tarjeta</dt><dd>**** {{ pago.tarjeta }}</dd>{% endif %}
+      {% if pago.tarjeta %}<dt>Tarjeta</dt><dd>terminada en {{ pago.tarjeta }}</dd>{% endif %}
     </dl>
-    <a class="boton" href="{% url 'peliculas:catalogo' %}">Ir al catálogo</a>
+    <a class="btn btn-luz" href="{% url 'peliculas:catalogo' %}">Empezar a ver</a>
   {% elif pago and pago.estado == 'anulado' %}
-    <p class="eyebrow">PAGO ANULADO</p>
+    <div class="sello sello-no" aria-hidden="true">×</div>
     <h1>Cancelaste el pago</h1>
-    <p>No se realizó ningún cargo. Puedes intentarlo de nuevo cuando quieras.</p>
-    <a class="boton" href="{% url 'suscripciones:planes' %}">Volver a los planes</a>
+    <p>No se hizo ningún cargo. Puedes elegir un plan de nuevo cuando quieras.</p>
+    <a class="btn btn-luz" href="{% url 'suscripciones:planes' %}">Volver a los planes</a>
   {% elif pago %}
-    <p class="eyebrow">PAGO NO APROBADO</p>
-    <h1>No pudimos completar el pago</h1>
-    <p>El banco rechazó la transacción o hubo un problema de comunicación con Webpay. No se realizó ningún cargo.</p>
-    <a class="boton" href="{% url 'suscripciones:planes' %}">Intentar de nuevo</a>
+    <div class="sello sello-no" aria-hidden="true">!</div>
+    <h1>El pago no fue aprobado</h1>
+    <p>El banco rechazó la transacción o Webpay no respondió. No se hizo ningún cargo. Prueba de nuevo o usa otra tarjeta.</p>
+    <a class="btn btn-luz" href="{% url 'suscripciones:planes' %}">Intentar de nuevo</a>
   {% else %}
-    <p class="eyebrow">PAGO NO ENCONTRADO</p>
+    <div class="sello sello-no" aria-hidden="true">?</div>
     <h1>No encontramos este pago</h1>
-    <a class="boton" href="{% url 'suscripciones:planes' %}">Volver a los planes</a>
+    <p>El enlace no corresponde a ningún pago. Revisa tus pagos en la página de planes.</p>
+    <a class="btn btn-luz" href="{% url 'suscripciones:planes' %}">Ir a los planes</a>
   {% endif %}
 </section>
 {% endblock %}

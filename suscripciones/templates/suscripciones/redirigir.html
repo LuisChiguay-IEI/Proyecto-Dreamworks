@@ -1,14 +1,14 @@
 {% extends 'suscripciones/base.html' %}
-{% block titulo %}Redirigiendo a Webpay{% endblock %}
+{% load humanize %}
+{% block titulo %}Abriendo Webpay{% endblock %}
 {% block contenido %}
-<section class="resultado">
-  <p class="eyebrow">PAGO SEGURO</p>
-  <h1>Te estamos llevando a Webpay…</h1>
-  <p>Plan {{ pago.suscripcion.plan.nombre }} · ${{ pago.monto }} · Orden {{ pago.orden_compra }}</p>
+<section class="tarjeta-centro">
+  <h1>Abriendo Webpay…</h1>
+  <p>Plan {{ pago.suscripcion.plan.nombre }} por ${{ pago.monto|intcomma }}. Orden {{ pago.orden_compra }}.</p>
   <form id="form-webpay" method="post" action="{{ pago.url_webpay }}">
     <input type="hidden" name="token_ws" value="{{ pago.token }}">
-    <button type="submit" class="boton">Ir a pagar</button>
+    <button type="submit" class="btn btn-luz">Ir a pagar</button>
   </form>
 </section>
-<script>document.getElementById('form-webpay').submit();</script>
 {% endblock %}
+{% block js %}<script>document.getElementById('form-webpay').submit();</script>{% endblock %}

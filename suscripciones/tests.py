@@ -106,7 +106,7 @@ class AccesoSoloSuscriptoresTests(TestCase):
         self.tecnico = Usuario.objects.create_user('t@demo.cl', 'tecnico', 'ClaveSegura123!', tecnico=True)
 
     def test_visitante_ve_la_portada(self):
-        self.assertContains(self.client.get('/'), 'Elige tu plan'.upper(), status_code=200)
+        self.assertContains(self.client.get('/'), 'Elige tu plan', status_code=200)
         self.assertRedirects(self.client.get('/peliculas/'), '/', fetch_redirect_response=False)
 
     def test_cuenta_sin_suscripcion_va_a_planes(self):

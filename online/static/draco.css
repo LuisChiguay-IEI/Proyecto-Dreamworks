@@ -77,7 +77,7 @@ body.theme-cliente,body.theme-invitado{
  display:block;opacity:1;
  background:linear-gradient(90deg,rgba(3,16,31,.24),rgba(3,16,31,.78) 39%,rgba(3,16,31,.68)),
  url('draco/dragon-lunar.jpg') left center / auto 100% no-repeat,
- url('draco/cielo-lunar.png') center center / cover no-repeat;
+ url('draco/cielo-lunar.webp') center center / cover no-repeat;
 }
 .theme-cliente .realm-glow,.theme-invitado .realm-glow{opacity:.55;background:radial-gradient(ellipse at 76% 8%,#53c7ff35,transparent 53%),radial-gradient(ellipse at 5% 80%,#12b0b82e,transparent 44%)}
 .theme-cliente header,.theme-invitado header{background:linear-gradient(105deg,#061529f5,#10314be8);border-bottom:1px solid #78b8d6;box-shadow:0 4px 28px #0007}
@@ -118,7 +118,7 @@ body.theme-cliente,body.theme-invitado{
 
 /* Ambientación Berk para el centro de ayuda. */
 body.theme-cliente,body.theme-invitado,body.theme-admin,body.theme-tecnico{--bg:#061426;--surface:#071a2dee;--surface2:#112b42;--ink:#f6f3e9;--muted:#c4d2df;--line:#af7b45;--accent:#eec587;--accent-ink:#1e160f;--head:#06162a;--glow:#124c67;--danger:#ffb7b3;color-scheme:dark;background:#061426;color:var(--ink)}
-body .dragon-watermark,body.theme-cliente.page-access .dragon-watermark,body.theme-invitado.page-access .dragon-watermark{display:block;opacity:1;background:linear-gradient(90deg,rgba(2,13,25,.08),rgba(2,13,25,.22) 30%,rgba(2,13,25,.23)),url('draco/berk-centro-ayuda.png') center center / cover no-repeat}
+body .dragon-watermark,body.theme-cliente.page-access .dragon-watermark,body.theme-invitado.page-access .dragon-watermark{display:block;opacity:1;background:linear-gradient(90deg,rgba(2,13,25,.08),rgba(2,13,25,.22) 30%,rgba(2,13,25,.23)),url('draco/berk-centro-ayuda.webp') center center / cover no-repeat}
 body .realm-glow{opacity:.24;background:radial-gradient(ellipse at 70% 10%,#36cdfa25,transparent 50%)}
 body header{background:#061628eF!important;border-bottom:1px solid #c59150;box-shadow:0 4px 28px #0008}
 body nav .brand>span:last-child,body nav a{color:#fff3db!important}body .brand-type small{color:#e8c797!important}
@@ -133,7 +133,7 @@ body .leaf{background:linear-gradient(135deg,#d3f6ff,#57aeca);box-shadow:0 0 12p
 .help-layout{display:grid;grid-template-columns:190px minmax(260px,1fr) minmax(260px,1fr);gap:14px;align-items:start}.help-layout>section,.help-layout>aside{margin:0;padding:14px;border:1px solid #a67742;border-radius:8px;min-width:0}.help-layout h2{font-size:19px;border-bottom:1px solid #a6774270;padding:4px 0 12px;margin:0 0 10px}.help-sidebar{display:flex;flex-direction:column;gap:5px}.help-sidebar>a:not(.button){padding:12px 7px;color:#ffeed6;text-decoration:none;border-bottom:1px solid #ffffff14;font-size:13px}.help-sidebar>a:hover{background:#b2793b44}.help-sidebar .help-create{margin-bottom:8px;text-align:center}.help-ticket{display:grid;grid-template-columns:1fr auto;gap:4px 8px;background:#152b3eea;border:1px solid #69849a55;border-radius:9px;padding:11px;margin:8px 0}.help-ticket strong,.help-ticket span:not(.ticket-badge),.help-ticket small{display:block}.help-ticket span:not(.ticket-badge),.help-ticket small{font-size:12px;color:#d2c5aa}.help-ticket a{grid-column:1/-1;font-size:12px}.help-ticket .ticket-badge{align-self:start}.help-preview .preview-heading{display:flex;justify-content:space-between;gap:8px}.preview-heading p{font-size:13px;margin:3px 0}.help-preview .preview-message{margin:12px 0;padding:12px!important;background:#1a3044!important;border-color:#7290a14d!important}.preview-message p{margin:5px 0;overflow-wrap:anywhere}.help-forms{margin-top:28px;scroll-margin-top:20px}.help-forms section{scroll-margin-top:20px}.help-layout .pagination{padding:8px 0;min-height:0;font-size:12px}
 @media(max-width:900px){.help-layout{grid-template-columns:1fr 1fr}.help-sidebar{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center}.help-sidebar .help-create{margin:0}.help-sidebar>a:not(.button){border:0}.help-dashboard main{padding-inline:20px}}
 @media(max-width:620px){.help-layout{grid-template-columns:1fr}.help-sidebar{grid-column:auto}.help-layout>section{min-width:0}.help-dashboard .columns{grid-template-columns:1fr}.help-welcome{text-align:left}.help-welcome h1{font-size:28px}body .dragon-watermark{background-position:38% center}}
-.theme-admin .dragon-watermark,.theme-tecnico .dragon-watermark{opacity:1;background:linear-gradient(90deg,rgba(2,13,25,.08),rgba(2,13,25,.22) 30%,rgba(2,13,25,.23)),url('draco/berk-centro-ayuda.png') center center / cover no-repeat}
+.theme-admin .dragon-watermark,.theme-tecnico .dragon-watermark{opacity:1;background:linear-gradient(90deg,rgba(2,13,25,.08),rgba(2,13,25,.22) 30%,rgba(2,13,25,.23)),url('draco/berk-centro-ayuda.webp') center center / cover no-repeat}
 
 /* Centro de ayuda: materiales y luz cálida de Berk. */
 body.theme-cliente header,body.theme-invitado header,body.theme-admin header,body.theme-tecnico header{
@@ -149,10 +149,10 @@ body.theme-cliente nav .button,body.theme-invitado nav .button,body.theme-admin 
 body nav a:hover{color:#ffe0a5!important;text-shadow:0 0 12px #e7a959}
 body.theme-cliente .dragon-watermark,body.theme-invitado .dragon-watermark,body.theme-admin .dragon-watermark,body.theme-tecnico .dragon-watermark,
 body.theme-cliente.page-access .dragon-watermark,body.theme-invitado.page-access .dragon-watermark{
- display:block;opacity:1;background:linear-gradient(90deg,rgba(2,13,25,.08),rgba(2,13,25,.20) 30%,rgba(2,13,25,.20)),url('draco/berk-cola-corregida.png') center center / cover no-repeat
+ display:block;opacity:1;background:linear-gradient(90deg,rgba(2,13,25,.08),rgba(2,13,25,.20) 30%,rgba(2,13,25,.20)),url('draco/berk-cola-corregida.webp') center center / cover no-repeat
 }
 body.help-dashboard.theme-cliente .dragon-watermark,body.help-dashboard.theme-invitado .dragon-watermark{
- background:linear-gradient(90deg,rgba(2,13,25,.08),rgba(2,13,25,.20) 30%,rgba(2,13,25,.20)),url('draco/berk-cola-corregida.png') center center / cover no-repeat
+ background:linear-gradient(90deg,rgba(2,13,25,.08),rgba(2,13,25,.20) 30%,rgba(2,13,25,.20)),url('draco/berk-cola-corregida.webp') center center / cover no-repeat
 }
 body.help-dashboard .guest-banner{background:linear-gradient(110deg,#34251deF,#15283af3);border-color:#b98953;box-shadow:0 8px 26px #0006}
 body.help-dashboard .help-frame{border-color:#bd8b50!important;box-shadow:inset 0 1px #f5cb7c33,0 12px 34px #0008!important}
@@ -162,7 +162,7 @@ body.help-dashboard .help-ticket{border-color:#b38a5b80;background:#182839eb}
 body.help-dashboard .status-pill{border-color:#d0a069;background:#2b201bea}
 
 /* La misma escena acompaña la conversación del cliente y el invitado. */
-body.help-ticket-page.theme-cliente .dragon-watermark,body.help-ticket-page.theme-invitado .dragon-watermark{background:linear-gradient(90deg,rgba(2,13,25,.08),rgba(2,13,25,.20) 30%,rgba(2,13,25,.20)),url('draco/berk-cola-corregida.png') center center / cover no-repeat}
+body.help-ticket-page.theme-cliente .dragon-watermark,body.help-ticket-page.theme-invitado .dragon-watermark{background:linear-gradient(90deg,rgba(2,13,25,.08),rgba(2,13,25,.20) 30%,rgba(2,13,25,.20)),url('draco/berk-cola-corregida.webp') center center / cover no-repeat}
 
 /* Dragones y jinetes en el inicio de sesión del centro de ayuda. */
 body.theme-cliente.page-login .dragon-watermark,body.theme-invitado.page-login .dragon-watermark{background:linear-gradient(90deg,rgba(17,12,11,.35),rgba(9,16,23,.55) 47%,rgba(17,12,11,.40)),url('draco/dragones-berk.jpg') center center / cover no-repeat}
@@ -233,7 +233,7 @@ body footer{border-color:#79b9df}
 
 /* Mundo Oculto en el acceso; las consultas conservan el paisaje de Berk. */
 body.theme-cliente.page-login .dragon-watermark,body.theme-invitado.page-login .dragon-watermark{
- background:linear-gradient(90deg,rgba(3,13,26,.10),rgba(3,13,26,.14) 45%,rgba(3,13,26,.45)),url('draco/acceso-mundo-oculto-hd.jpg') center center / cover no-repeat
+ background:linear-gradient(90deg,rgba(3,13,26,.10),rgba(3,13,26,.14) 45%,rgba(3,13,26,.45)),url('draco/acceso-mundo-oculto-hd.webp') center center / cover no-repeat
 }
 
 /* Textos blancos y fríos para combinar con la luz lunar. */

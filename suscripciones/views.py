@@ -18,13 +18,32 @@ def tiene_acceso(usuario):
     return usuario.admin or usuario.tecnico or Suscripcion.vigente_de(usuario) is not None
 
 
+# Afiches optimizados (WebP) que se muestran en la portada.
+AFICHES = [
+    ('Shrek', 'shrek'), ('Cómo entrenar a tu dragón', 'dragon'), ('Kung Fu Panda', 'panda'),
+    ('El Gato con Botas', 'gato'), ('Madagascar', 'madagascar'), ('Los Croods', 'croods'),
+    ('Pollitos en fuga', 'pollitos'),
+]
+
+
+def _fila(desde):
+    """Una fila del muro de afiches, rotada y duplicada para que el desplazamiento no tenga cortes."""
+    fila = AFICHES[desde:] + AFICHES[:desde]
+    fila = fila * 2
+    return fila + fila
+
+
 def portada(request):
     """Portada tipo Netflix: iniciar sesión o suscribirse."""
     if tiene_acceso(request.user):
         return redirect('peliculas:catalogo')
     if request.user.is_authenticated:
         return redirect('suscripciones:planes')
-    return render(request, 'suscripciones/portada.html', {'planes': Plan.objects.filter(activo=True)})
+    return render(request, 'suscripciones/portada.html', {
+        'planes': Plan.objects.filter(activo=True),
+        'afiches': AFICHES,
+        'muro': [_fila(0), _fila(3), _fila(5), _fila(2)],
+    })
 
 
 def planes(request):

@@ -1,28 +1,121 @@
 {% extends 'suscripciones/base.html' %}
-{% load static %}
-{% block titulo %}Películas DreamWorks ilimitadas{% endblock %}
-{% block contenido %}
-<section class="portada-hero">
-  <img class="hero-logo" src="{% static 'peliculas/dreamworks.jpg' %}" alt="DreamWorks: niño pescando desde la luna">
-  <h1>Todas las películas de DreamWorks, cuando quieras</h1>
-  <p>Shrek, Cómo entrenar a tu dragón, Kung Fu Panda y mucho más. Elige un plan y cancela cuando quieras.</p>
-  <div class="portada-acciones">
-    <a class="boton" href="#planes">Ver planes</a>
-    <a class="boton-secundario" href="{% url 'Login' %}">Ya tengo cuenta</a>
+{% load static humanize %}
+{% block titulo %}Películas DreamWorks sin límites{% endblock %}
+{% block cuerpo %}
+<main>
+  <section class="heroe" aria-labelledby="titulo-heroe">
+    <div class="muro" aria-hidden="true">
+      {% for fila in muro %}
+      <div class="muro-fila">
+        {% for titulo, archivo in fila %}<img src="{% static 'suscripciones/img/'|add:archivo|add:'.webp' %}" alt="" width="180" height="270" decoding="async">{% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="heroe-contenido">
+      <h1 id="titulo-heroe">Historias para soñar, sin límites</h1>
+      <p class="heroe-texto">Shrek, Chimuelo, Po y todos tus mundos favoritos de DreamWorks en un solo lugar.</p>
+      <p class="heroe-precio">Planes desde ${{ planes.0.precio|intcomma }} al mes. Cancela cuando quieras.</p>
+      <form class="correo-form" method="get" action="{% url 'Register' %}">
+        <label class="sr-only" for="correo-heroe">Correo electrónico</label>
+        <input id="correo-heroe" type="email" name="correo" placeholder="Tu correo electrónico" autocomplete="email" required>
+        <input type="hidden" name="next" value="{% url 'suscripciones:planes' %}">
+        <button class="btn btn-luz" type="submit">Comenzar</button>
+      </form>
+      <p class="correo-ayuda">¿Ya tienes una cuenta? <a href="{% url 'Login' %}">Inicia sesión</a></p>
+    </div>
+  </section>
+  <div class="arco" aria-hidden="true"></div>
+
+  <section class="seccion" aria-labelledby="titulo-ranking">
+    <div class="contenedor ranking">
+      <h2 id="titulo-ranking">Lo más visto esta semana</h2>
+      <p class="seccion-intro">Las favoritas de las familias que ya están en DreamWorks.</p>
+      <button class="ranking-flecha izq" type="button" data-mover="-1" aria-label="Ver anteriores">‹</button>
+      <div class="ranking-pista" id="ranking" tabindex="0">
+        {% for titulo, archivo in afiches %}
+        <div class="ranking-item">
+          <span class="ranking-numero" aria-hidden="true">{{ forloop.counter }}</span>
+          <img src="{% static 'suscripciones/img/'|add:archivo|add:'.webp' %}" alt="{{ forloop.counter }}. {{ titulo }}" width="150" height="225" loading="lazy" decoding="async">
+        </div>
+        {% endfor %}
+      </div>
+      <button class="ranking-flecha der" type="button" data-mover="1" aria-label="Ver siguientes">›</button>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="titulo-incluye">
+    <div class="contenedor incluye">
+      <div class="incluye-imagen">
+        <img src="{% static 'suscripciones/img/luna-dreamworks.webp' %}" alt="El niño pescando desde la luna sobre un mar de nubes" width="1400" height="788" loading="lazy" decoding="async">
+      </div>
+      <div>
+        <h2 id="titulo-incluye">Todo DreamWorks, para toda la familia</h2>
+        <ul>
+          <li><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+            <div><strong>Mira en tus pantallas</strong><span>Hasta 4 pantallas a la vez y calidad de hasta 4K, según tu plan.</span></div></li>
+          <li><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></span>
+            <div><strong>Tu lista y tu historial</strong><span>Guarda tus favoritas y retoma lo que estabas viendo.</span></div></li>
+          <li><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>
+            <div><strong>Centro de ayuda incluido</strong><span>Escríbenos tu consulta y nuestro equipo te responde.</span></div></li>
+          <li><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
+            <div><strong>Paga con Webpay</strong><span>Débito o crédito, sin contratos. Cancela la renovación cuando quieras.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="planes" aria-labelledby="titulo-planes">
+    <div class="contenedor">
+      <h2 id="titulo-planes">Elige tu plan</h2>
+      <p class="seccion-intro">Todos los planes incluyen el catálogo completo. Solo cambian la calidad y las pantallas.</p>
+      {% include 'suscripciones/_planes_grid.html' %}
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="titulo-faq">
+    <div class="contenedor">
+      <h2 id="titulo-faq">Preguntas frecuentes</h2>
+      <div class="faq">
+        <details><summary>¿Qué es DreamWorks streaming?</summary><p>Es el lugar para ver las películas de DreamWorks cuando quieras: Shrek, Cómo entrenar a tu dragón, Kung Fu Panda, Madagascar y más. Además tienes favoritos, historial y un centro de ayuda con atención del equipo.</p></details>
+        <details><summary>¿Cuánto cuesta?</summary><p>Hay tres planes mensuales: Básico, Estándar y Premium. Pagas 30 días a la vez con Webpay, sin contratos.</p></details>
+        <details><summary>¿Cómo me suscribo?</summary><p>Escribe tu correo arriba, crea tu cuenta y elige un plan. Al aprobarse el pago entras directo al catálogo.</p></details>
+        <details><summary>Ya tengo cuenta, pero no suscripción</summary><p>Inicia sesión y te llevaremos a los planes para activar tu acceso. Tu cuenta, tus favoritos y tus consultas se mantienen.</p></details>
+        <details><summary>¿Puedo cancelar?</summary><p>Sí. Cancelas la renovación desde tu suscripción y mantienes el acceso hasta el último día pagado.</p></details>
+        <details><summary>¿Se cobra dinero real?</summary><p>No. Este es un proyecto académico que usa el ambiente de pruebas de Transbank.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="titulo-final">
+    <h2 id="titulo-final">¿Listo para volar con Chimuelo?</h2>
+    <p>Crea tu cuenta con tu correo y elige tu plan.</p>
+    <form class="correo-form" method="get" action="{% url 'Register' %}">
+      <label class="sr-only" for="correo-final">Correo electrónico</label>
+      <input id="correo-final" type="email" name="correo" placeholder="Tu correo electrónico" autocomplete="email" required>
+      <input type="hidden" name="next" value="{% url 'suscripciones:planes' %}">
+      <button class="btn btn-luz" type="submit">Comenzar</button>
+    </form>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie-grid">
+    <p>DreamWorks streaming · Proyecto académico de Programación Back End</p>
+    <p><a href="{% url 'Login' %}">Iniciar sesión</a> &nbsp; <a href="#planes">Planes</a> &nbsp; <a href="{% url 'Register' %}">Crear cuenta</a></p>
   </div>
-</section>
+</footer>
+{% endblock %}
 
-<section class="planes-intro">
-  <p class="eyebrow">ELIGE TU PLAN</p>
-  <h2>Un plan para cada casa</h2>
-  <p>Al suscribirte accedes al catálogo completo, tus favoritos, tu historial y el centro de ayuda.</p>
-</section>
-
-{% include 'suscripciones/_planes_grid.html' %}
-
-<section class="portada-faq">
-  <details><summary>¿Cómo funciona?</summary><p>Creas tu cuenta, eliges un plan y pagas con Webpay. Tu suscripción dura 30 días y puedes renovarla o cancelarla cuando quieras.</p></details>
-  <details><summary>¿Ya tengo cuenta pero no suscripción?</summary><p>Inicia sesión y te llevaremos directo a los planes para activar tu acceso.</p></details>
-  <details><summary>¿Se cobra dinero real?</summary><p>No. Este es un proyecto académico que usa el ambiente de pruebas de Transbank.</p></details>
-</section>
+{% block js %}
+<script>
+  (function () {
+    var pista = document.getElementById('ranking');
+    document.querySelectorAll('[data-mover]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        pista.scrollBy({ left: pista.clientWidth * 0.8 * Number(b.dataset.mover), behavior: 'smooth' });
+      });
+    });
+  })();
+</script>
 {% endblock %}

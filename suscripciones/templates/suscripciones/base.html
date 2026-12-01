@@ -3,30 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block titulo %}Planes{% endblock %} · DreamWorks</title>
-  <link rel="stylesheet" href="{% static 'peliculas/catalogo.css' %}?v=admin-22">
-  <link rel="stylesheet" href="{% static 'suscripciones/planes.css' %}?v=2">
+  <meta name="description" content="Todas las películas de DreamWorks en un solo lugar. Elige tu plan y cancela cuando quieras.">
+  <meta name="theme-color" content="#061230">
+  <title>{% block titulo %}DreamWorks{% endblock %} · DreamWorks</title>
+  <link rel="preload" as="image" href="{% static 'suscripciones/img/cielo-luna.webp' %}" type="image/webp">
+  <link rel="preload" as="font" href="{% static 'draco/font-2.ttf' %}" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="{% static 'suscripciones/streaming.css' %}?v=1">
+  {% block cabeza %}{% endblock %}
 </head>
 <body>
-  <div class="catalog-shell">
-    <header class="nav">
-      <a class="logo" href="{% url 'portada' %}" aria-label="DreamWorks, inicio">☾ <span>DreamWorks</span></a>
-      <nav aria-label="Navegación principal">
-        {% if user.is_authenticated %}
-          {% if tiene_acceso %}<a href="{% url 'peliculas:catalogo' %}">Ir al catálogo</a>{% endif %}
-          <span class="profile">{{ user.nombre|default:user.usuario }}</span>
-          <form method="post" action="{% url 'Logout' %}" class="nav-logout">{% csrf_token %}<button type="submit">Cerrar sesión</button></form>
-        {% else %}
-          <a href="{% url 'Register' %}">Crear cuenta</a>
-          <a class="profile login-glow" href="{% url 'Login' %}">Iniciar sesión</a>
-        {% endif %}
-      </nav>
-    </header>
-    <main class="planes-main">
-      {% if messages %}<div class="avisos">{% for m in messages %}<p class="aviso aviso-{{ m.tags }}">{{ m }}</p>{% endfor %}</div>{% endif %}
-      {% block contenido %}{% endblock %}
-    </main>
-    <footer>DreamWorks · Proyecto académico · Pagos de prueba con Webpay Plus (ambiente de integración)</footer>
-  </div>
+  <header class="barra" id="barra">
+    <a class="marca" href="{% url 'portada' %}" aria-label="DreamWorks, inicio"><span class="marca-luna" aria-hidden="true"></span>DreamWorks</a>
+    <nav class="barra-acciones" aria-label="Cuenta">
+      {% if user.is_authenticated %}
+        {% if tiene_acceso %}<a class="btn btn-borde btn-chico ocultar-movil" href="{% url 'peliculas:catalogo' %}">Ir al catálogo</a>{% endif %}
+        <span class="usuario-nombre ocultar-movil">{{ user.nombre|default:user.usuario }}</span>
+        <form method="post" action="{% url 'Logout' %}">{% csrf_token %}<button type="submit" class="btn btn-borde btn-chico">Cerrar sesión</button></form>
+      {% else %}
+        {% block barra_visitante %}
+        <a class="btn btn-borde btn-chico ocultar-movil" href="{% url 'Register' %}">Crear cuenta</a>
+        <a class="btn btn-luz btn-chico" href="{% url 'Login' %}">Iniciar sesión</a>
+        {% endblock %}
+      {% endif %}
+    </nav>
+  </header>
+
+  {% block cuerpo %}
+  <main class="pagina">
+    {% if messages %}<div class="avisos" aria-live="polite">{% for m in messages %}<p class="aviso aviso-{{ m.tags }}">{{ m }}</p>{% endfor %}</div>{% endif %}
+    <div class="contenedor">{% block contenido %}{% endblock %}</div>
+  </main>
+  {% endblock %}
+
+  <script>
+    (function () {
+      var barra = document.getElementById('barra');
+      function revisar() { barra.classList.toggle('solida', window.scrollY > 40); }
+      revisar(); window.addEventListener('scroll', revisar, { passive: true });
+    })();
+  </script>
+  {% block js %}{% endblock %}
 </body>
 </html>

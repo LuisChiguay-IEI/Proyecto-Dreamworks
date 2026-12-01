@@ -227,6 +227,13 @@ class RegisterView(CreateView):
     template_name = 'register.html'
     success_url = '/'
 
+    def get_initial(self):
+        # Correo escrito en la portada ("Comenzar").
+        initial = super().get_initial()
+        if self.request.GET.get('correo'):
+            initial['correo'] = self.request.GET['correo'][:70]
+        return initial
+
     def form_valid(self, form):
         request = self.request
         user = form.save(commit=False)

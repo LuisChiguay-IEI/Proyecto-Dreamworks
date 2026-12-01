@@ -1,1 +1,25 @@
-{% extends "componentes/header.html" %}{% block body_class %}page-access page-login{% endblock %}{% block content %}<section class="auth"><h1>Iniciar sesión</h1><form method="post">{% csrf_token %}{% if request.GET.next %}<input type="hidden" name="next" value="{{ request.GET.next }}">{% endif %}{{ form.as_p }}<button>Iniciar sesión</button></form><p>¿Aún no tienes cuenta? <a href="{% url 'Register' %}{% if request.GET.next %}?next={{ request.GET.next|urlencode }}{% endif %}">Crear una cuenta</a></p><p>¿Aún no tienes suscripción? <a href="{% url 'portada' %}">Ver planes</a></p><p class="meta">Tu cuenta de DreamWorks también sirve para el centro de ayuda.</p></section>{% endblock %}
+{% extends 'suscripciones/base.html' %}
+{% block titulo %}Iniciar sesión{% endblock %}
+{% block barra_visitante %}<a class="btn btn-borde btn-chico" href="{% url 'Register' %}">Crear cuenta</a>{% endblock %}
+{% block contenido %}
+<div class="acceso">
+  <section class="acceso-panel" aria-labelledby="titulo-login">
+    <h1 id="titulo-login">Iniciar sesión</h1>
+    <p>Entra con tu cuenta de DreamWorks.</p>
+    {% if form.non_field_errors %}<ul class="errores">{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+    <form method="post" novalidate>{% csrf_token %}
+      {% if request.GET.next %}<input type="hidden" name="next" value="{{ request.GET.next }}">{% endif %}
+      <div class="campo">
+        <label for="{{ form.Usuario.id_for_label }}">Usuario</label>
+        {{ form.Usuario }}{{ form.Usuario.errors }}
+      </div>
+      <div class="campo">
+        <label for="{{ form.password.id_for_label }}">Contraseña</label>
+        {{ form.password }}{{ form.password.errors }}
+      </div>
+      <button class="btn btn-luz btn-ancho" type="submit">Iniciar sesión</button>
+    </form>
+    <p class="acceso-pie">¿Primera vez en DreamWorks? <a href="{% url 'Register' %}{% if request.GET.next %}?next={{ request.GET.next|urlencode }}{% endif %}">Crea tu cuenta</a> y elige un plan.</p>
+  </section>
+</div>
+{% endblock %}

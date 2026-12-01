@@ -20,7 +20,7 @@ body {
     min-height: 100vh;
     color: var(--ink);
     font: 15px/1.55 Arial, sans-serif;
-    background: #071126 url('fondo-castillo.png') center center/cover fixed no-repeat
+    background: #071126 url('fondo-castillo.webp') center center/cover fixed no-repeat
 }
 
 body::before {
@@ -128,7 +128,7 @@ textarea:focus-visible {
     justify-content: center;
     text-align: center;
     padding: 22px 20px 16px;
-    background: linear-gradient(0deg, #06152de6, transparent 65%), url('nubes-centrales.png') center 58%/cover no-repeat
+    background: linear-gradient(0deg, #06152de6, transparent 65%), url('nubes-centrales.webp') center 58%/cover no-repeat
 }
 
 .hero-logo {
@@ -592,7 +592,7 @@ footer {
     height: min(1050px, 100%);
     z-index: -1;
     pointer-events: none;
-    background: linear-gradient(to bottom, rgba(4, 14, 35, .12) 0%, rgba(4, 14, 35, .14) 40%, rgba(4, 14, 35, .74) 82%, #06152d 100%), url('nubes-centrales.png') center top / cover no-repeat
+    background: linear-gradient(to bottom, rgba(4, 14, 35, .12) 0%, rgba(4, 14, 35, .14) 40%, rgba(4, 14, 35, .74) 82%, #06152d 100%), url('nubes-centrales.webp') center top / cover no-repeat
 }
 
 .hero {
@@ -698,7 +698,7 @@ footer {
 
 .catalog-shell main::before {
     height: min(1120px, 100%);
-    background: linear-gradient(to bottom, rgba(3, 13, 33, .35), rgba(3, 13, 33, .22) 45%, rgba(3, 13, 33, .84) 95%), url('nubes-centrales.png') center top / cover no-repeat;
+    background: linear-gradient(to bottom, rgba(3, 13, 33, .35), rgba(3, 13, 33, .22) 45%, rgba(3, 13, 33, .84) 95%), url('nubes-centrales.webp') center top / cover no-repeat;
     mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 75%, transparent 100%);
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 75%, transparent 100%);
 }
@@ -788,7 +788,7 @@ footer {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: url('logo-nubes.png') center center / cover no-repeat;
+    background: url('logo-nubes.webp') center center / cover no-repeat;
     mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
     -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%)
 }
