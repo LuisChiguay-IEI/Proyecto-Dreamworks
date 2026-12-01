@@ -1,5 +1,5 @@
 {% extends 'suscripciones/base.html' %}
-{% load static humanize %}
+{% load static pesos %}
 {% block titulo %}Películas DreamWorks sin límites{% endblock %}
 {% block cuerpo %}
 <main>
@@ -9,7 +9,7 @@
     <div class="heroe-contenido">
       <h1 id="titulo-heroe">Historias para soñar, sin límites</h1>
       <p class="heroe-texto">Shrek, Chimuelo, Po y todos tus mundos favoritos de DreamWorks en un solo lugar.</p>
-      <p class="heroe-precio">{% if planes %}Desde ${{ planes.0.precio|intcomma }} al mes, o menos con el plan anual. {% endif %}Cancela cuando quieras.</p>
+      <p class="heroe-precio">{% if planes %}Desde ${{ planes.0.precio|clp }} al mes, o menos con el plan anual. {% endif %}Cancela cuando quieras.</p>
       <div class="heroe-acciones">
         <a class="btn btn-luz btn-grande" href="#planes">Ver planes</a>
         <a class="btn btn-borde btn-grande" href="{% url 'Login' %}">Iniciar sesión</a>

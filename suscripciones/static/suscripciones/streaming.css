@@ -368,15 +368,38 @@ th { color: var(--hielo); font-weight: 600; }
 
 /* ---------- Planes interactivos ---------- */
 .plan { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; overflow: hidden; }
-.plan::after {
-  /* luz que sigue al cursor */
-  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s;
-  background: radial-gradient(260px circle at var(--x, 50%) var(--y, 0%), rgba(163, 220, 255, .16), transparent 60%);
-}
 .plan:hover, .plan:focus-within, .plan.tocado { transform: translateY(-10px); border-color: var(--hielo); box-shadow: 0 0 0 1px var(--hielo), 0 26px 70px rgba(93, 189, 255, .3); }
 .plan-destacado:hover, .plan-destacado:focus-within, .plan-destacado.tocado { transform: translateY(-16px); }
-.plan:hover::after, .plan:focus-within::after, .plan.tocado::after { opacity: 1; }
 .plan:hover .btn-borde, .plan:focus-within .btn-borde, .plan.tocado .btn-borde { background: linear-gradient(90deg, var(--hielo-fuerte), var(--hielo)); color: #04122e; border-color: transparent; }
 .plan-etiqueta { z-index: 1; }
 .plan { overflow: visible; }
-.plan::after { border-radius: inherit; }
+
+/* ---------- Botones, enlaces y texto que reaccionan ---------- */
+.btn { transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease, filter .2s; }
+.btn:hover, .btn:focus-visible { transform: translateY(-3px); }
+.btn-luz:hover, .btn-luz:focus-visible { box-shadow: 0 14px 36px rgba(93, 189, 255, .55); filter: brightness(1.08); }
+.btn-borde:hover, .btn-borde:focus-visible { border-color: var(--hielo); box-shadow: 0 0 24px rgba(163, 220, 255, .3); background: rgba(163, 220, 255, .1); }
+.btn:active { transform: translateY(0) scale(.98); }
+
+/* Enlaces dentro del texto: subrayado que crece y brillo */
+.correo-ayuda a, .acceso-pie a {
+  text-decoration: none; background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
+  transition: color .2s, background-size .25s, text-shadow .2s; padding-bottom: 1px;
+}
+.correo-ayuda a:hover, .acceso-pie a:hover, .correo-ayuda a:focus-visible, .acceso-pie a:focus-visible {
+  color: var(--hielo); background-size: 100% 2px; text-shadow: 0 0 14px rgba(163, 220, 255, .7);
+}
+
+/* Logo y textos interactivos */
+.marca { transition: text-shadow .25s, transform .25s; }
+.marca:hover { text-shadow: 0 0 18px rgba(163, 220, 255, .8); }
+.marca:hover .marca-luna { transform: rotate(-18deg) scale(1.08); }
+.marca-luna { transition: transform .35s ease; }
+.faq summary { transition: color .2s, padding-left .2s; }
+.faq summary:hover { color: var(--hielo); padding-left: 30px; }
+.incluye li .icono { transition: transform .25s, background .25s; }
+.incluye li:hover .icono { transform: translateY(-3px) scale(1.08); background: rgba(163, 220, 255, .22); }
+.incluye li strong { transition: color .2s; }
+.incluye li:hover strong { color: var(--hielo); }
+.heroe h1 { transition: text-shadow .4s; }
+.heroe h1:hover { text-shadow: 0 0 60px rgba(163, 220, 255, .6), 0 4px 18px rgba(0, 0, 0, .5); }

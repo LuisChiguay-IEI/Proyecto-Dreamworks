@@ -1,5 +1,5 @@
 {% extends 'suscripciones/base.html' %}
-{% load humanize %}
+{% load pesos %}
 {% block titulo %}Planes{% endblock %}
 {% block contenido %}
 <div class="pagina-titulo">
@@ -39,7 +39,7 @@
       <thead><tr><th>Fecha</th><th>Plan</th><th>Monto</th><th>Estado</th><th>Orden de compra</th></tr></thead>
       <tbody>
       {% for p in pagos %}
-        <tr><td>{{ p.creado|date:"d-m-Y H:i" }}</td><td>{{ p.suscripcion.plan.nombre }}</td><td>${{ p.monto|intcomma }}</td>
+        <tr><td>{{ p.creado|date:"d-m-Y H:i" }}</td><td>{{ p.suscripcion.plan.nombre }}</td><td>${{ p.monto|clp }}</td>
             <td><span class="estado estado-{{ p.estado }}">{{ p.get_estado_display }}</span></td><td>{{ p.orden_compra }}</td></tr>
       {% endfor %}
       </tbody>

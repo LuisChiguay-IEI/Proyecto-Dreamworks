@@ -1,10 +1,10 @@
 {% extends 'suscripciones/base.html' %}
-{% load humanize %}
+{% load pesos %}
 {% block titulo %}Abriendo Webpay{% endblock %}
 {% block contenido %}
 <section class="tarjeta-centro">
   <h1>Abriendo Webpay…</h1>
-  <p>Plan {{ pago.suscripcion.plan.nombre }} por ${{ pago.monto|intcomma }}. Orden {{ pago.orden_compra }}.</p>
+  <p>Plan {{ pago.suscripcion.plan.nombre }} por ${{ pago.monto|clp }}. Orden {{ pago.orden_compra }}.</p>
   <form id="form-webpay" method="post" action="{{ pago.url_webpay }}">
     <input type="hidden" name="token_ws" value="{{ pago.token }}">
     <button type="submit" class="btn btn-luz">Ir a pagar</button>

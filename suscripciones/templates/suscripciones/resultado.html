@@ -1,5 +1,5 @@
 {% extends 'suscripciones/base.html' %}
-{% load humanize %}
+{% load pesos %}
 {% block titulo %}Resultado del pago{% endblock %}
 {% block contenido %}
 <section class="tarjeta-centro" aria-live="polite">
@@ -9,7 +9,7 @@
     <p>Tu suscripción está activa hasta el <strong>{{ pago.suscripcion.fecha_fin|date:"j \d\e F \d\e Y" }}</strong>.</p>
     <dl class="comprobante">
       <dt>Orden de compra</dt><dd>{{ pago.orden_compra }}</dd>
-      <dt>Monto</dt><dd>${{ pago.monto|intcomma }}</dd>
+      <dt>Monto</dt><dd>${{ pago.monto|clp }}</dd>
       <dt>Código de autorización</dt><dd>{{ pago.codigo_autorizacion }}</dd>
       {% if pago.tarjeta %}<dt>Tarjeta</dt><dd>terminada en {{ pago.tarjeta }}</dd>{% endif %}
     </dl>

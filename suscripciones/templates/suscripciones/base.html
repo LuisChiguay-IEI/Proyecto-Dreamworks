@@ -8,7 +8,7 @@
   <title>{% block titulo %}DreamWorks{% endblock %} · DreamWorks</title>
   <link rel="preload" as="image" href="{% static 'suscripciones/img/cielo-luna.webp' %}" type="image/webp">
   <link rel="preload" as="font" href="{% static 'draco/font-2.ttf' %}" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="{% static 'suscripciones/streaming.css' %}?v=6">
+  <link rel="stylesheet" href="{% static 'suscripciones/streaming.css' %}?v=7">
   {% block cabeza %}{% endblock %}
 </head>
 <body>
@@ -41,13 +41,8 @@
       var barra = document.getElementById('barra');
       function revisar() { barra.classList.toggle('solida', window.scrollY > 40); }
       revisar(); window.addEventListener('scroll', revisar, { passive: true });
-      // Planes: la luz sigue al cursor; en pantallas táctiles se ilumina al tocar.
+      // Planes: en pantallas táctiles la tarjeta tocada queda destacada.
       document.querySelectorAll('.plan').forEach(function (plan) {
-        plan.addEventListener('pointermove', function (e) {
-          var r = plan.getBoundingClientRect();
-          plan.style.setProperty('--x', (e.clientX - r.left) + 'px');
-          plan.style.setProperty('--y', (e.clientY - r.top) + 'px');
-        });
         plan.addEventListener('touchstart', function () {
           document.querySelectorAll('.plan.tocado').forEach(function (p) { p.classList.remove('tocado'); });
           plan.classList.add('tocado');
