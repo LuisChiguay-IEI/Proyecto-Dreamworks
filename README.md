@@ -1,6 +1,6 @@
 # DreamWorks Streaming
 
-Evaluación N° 4 · Programación Back End · Tomás Aránguiz y Luis Chiguay
+Evaluación N° 4 · Programación Back End · Luis Chiguay
 
 Plataforma de streaming de DreamWorks hecha con Django: catálogo, favoritos, historial y centro de ayuda para suscriptores, con **API REST** (Django REST Framework, Simple JWT y Django Guardian) y pagos con **Webpay Plus**.
 
