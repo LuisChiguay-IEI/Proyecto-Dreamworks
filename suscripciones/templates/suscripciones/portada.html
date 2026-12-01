@@ -67,15 +67,37 @@
   </section>
 
   <section class="seccion" aria-labelledby="titulo-faq">
-    <div class="contenedor">
-      <h2 id="titulo-faq">Preguntas frecuentes</h2>
+    <div class="contenedor faq-grid">
+      <div class="faq-lado">
+        <h2 id="titulo-faq">Preguntas frecuentes</h2>
+        <p class="seccion-intro">Lo que más nos preguntan antes de suscribirse. Si tu duda no está aquí, escríbenos desde el centro de ayuda.</p>
+        <img class="faq-imagen" src="{% static 'suscripciones/img/berk.webp' %}" alt="Dragones volando sobre las montañas de Berk" width="1200" height="800" loading="lazy" decoding="async">
+      </div>
       <div class="faq">
-        <details><summary>¿Qué es DreamWorks streaming?</summary><p>Es el lugar para ver las películas de DreamWorks cuando quieras: Shrek, Cómo entrenar a tu dragón, Kung Fu Panda, Madagascar y más. Además tienes favoritos, historial y un centro de ayuda con atención del equipo.</p></details>
-        <details><summary>¿Cuánto cuesta?</summary><p>El plan Mensual cuesta $4.990. El Trimestral y el Anual dan el mismo acceso con descuento por pagar más meses de una vez. Pagas con Webpay, sin contratos.</p></details>
-        <details><summary>¿Cómo me suscribo?</summary><p>Crea tu cuenta, elige un plan y paga con Webpay. Al aprobarse el pago entras directo al catálogo.</p></details>
-        <details><summary>Ya tengo cuenta, pero no suscripción</summary><p>Inicia sesión y te llevaremos a los planes para activar tu acceso. Tu cuenta, tus favoritos y tus consultas se mantienen.</p></details>
-        <details><summary>¿Puedo cancelar?</summary><p>Sí. Cancelas la renovación desde tu suscripción y mantienes el acceso hasta el último día pagado.</p></details>
-        <details><summary>¿Se cobra dinero real?</summary><p>No. Este es un proyecto académico que usa el ambiente de pruebas de Transbank.</p></details>
+        <details>
+          <summary><span>¿Qué es DreamWorks streaming?</span><span class="faq-icono" aria-hidden="true"></span></summary>
+          <div class="faq-cuerpo"><p>Es el lugar para ver las películas de DreamWorks cuando quieras: Shrek, Cómo entrenar a tu dragón, Kung Fu Panda, Madagascar y más. Además tienes favoritos, historial y un centro de ayuda con atención del equipo.</p></div>
+        </details>
+        <details>
+          <summary><span>¿Cuánto cuesta?</span><span class="faq-icono" aria-hidden="true"></span></summary>
+          <div class="faq-cuerpo"><p>El plan Mensual cuesta $4.990. El Trimestral y el Anual dan el mismo acceso con descuento por pagar más meses de una vez. Pagas con Webpay, sin contratos.</p></div>
+        </details>
+        <details>
+          <summary><span>¿Cómo me suscribo?</span><span class="faq-icono" aria-hidden="true"></span></summary>
+          <div class="faq-cuerpo"><p>Crea tu cuenta, elige un plan y paga con Webpay. Al aprobarse el pago entras directo al catálogo.</p></div>
+        </details>
+        <details>
+          <summary><span>Ya tengo cuenta, pero no suscripción</span><span class="faq-icono" aria-hidden="true"></span></summary>
+          <div class="faq-cuerpo"><p>Inicia sesión y te llevaremos a los planes para activar tu acceso. Tu cuenta, tus favoritos y tus consultas se mantienen.</p></div>
+        </details>
+        <details>
+          <summary><span>¿Puedo cancelar?</span><span class="faq-icono" aria-hidden="true"></span></summary>
+          <div class="faq-cuerpo"><p>Sí. Cancelas la renovación desde tu suscripción y mantienes el acceso hasta el último día pagado.</p></div>
+        </details>
+        <details>
+          <summary><span>¿Se cobra dinero real?</span><span class="faq-icono" aria-hidden="true"></span></summary>
+          <div class="faq-cuerpo"><p>No. Este es un proyecto académico que usa el ambiente de pruebas de Transbank.</p></div>
+        </details>
       </div>
     </div>
   </section>
@@ -97,14 +119,35 @@
     document.getElementById('volver-arriba').addEventListener('click', function (e) {
       e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' });
     });
-    // Preguntas frecuentes: una abierta a la vez y se cierran al quitar el mouse.
-    var preguntas = document.querySelectorAll('.faq details');
+    // Preguntas frecuentes: abren y cierran con animación suave, una a la vez,
+    // y en computador se cierran solas al quitar el mouse.
+    var preguntas = [].slice.call(document.querySelectorAll('.faq details'));
+    var suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var conMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    function abrir(d) {
+      d.open = true;
+      var c = d.querySelector('.faq-cuerpo');
+      if (suave) c.animate([{ height: '0px', opacity: 0 }, { height: c.scrollHeight + 'px', opacity: 1 }],
+                           { duration: 380, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    }
+    function cerrar(d) {
+      if (!d.open || d.dataset.cerrando) return;
+      var c = d.querySelector('.faq-cuerpo');
+      if (!suave) { d.open = false; return; }
+      d.dataset.cerrando = '1';
+      d.classList.add('cerrando');
+      var anim = c.animate([{ height: c.offsetHeight + 'px', opacity: 1 }, { height: '0px', opacity: 0 }],
+                           { duration: 320, easing: 'cubic-bezier(.4,0,.2,1)' });
+      anim.onfinish = function () { d.open = false; d.classList.remove('cerrando'); delete d.dataset.cerrando; };
+    }
     preguntas.forEach(function (d) {
-      d.addEventListener('toggle', function () {
-        if (d.open) preguntas.forEach(function (otra) { if (otra !== d) otra.open = false; });
+      d.querySelector('summary').addEventListener('click', function (e) {
+        e.preventDefault();
+        if (d.open && !d.dataset.cerrando) { cerrar(d); return; }
+        preguntas.forEach(function (otra) { if (otra !== d) cerrar(otra); });
+        abrir(d);
       });
-      if (conMouse) d.addEventListener('mouseleave', function () { d.open = false; });
+      if (conMouse) d.addEventListener('mouseleave', function () { cerrar(d); });
     });
     var pista = document.getElementById('ranking');
     document.querySelectorAll('[data-mover]').forEach(function (b) {
