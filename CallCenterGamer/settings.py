@@ -237,6 +237,8 @@ LOGGING = {
     'disable_existing_loggers': False,
     'handlers': {'console': {'class': 'logging.StreamHandler'}},
     'loggers': {
+        # Muestra en los logs de Render el detalle de cualquier error 500.
+        'django.request': {'handlers': ['console'], 'level': 'ERROR', 'propagate': False},
         'online': {'handlers': ['console'], 'level': 'INFO'},
         'administracion': {'handlers': ['console'], 'level': 'INFO'}
     }
