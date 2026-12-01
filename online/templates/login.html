@@ -15,7 +15,7 @@
       </div>
       <div class="campo">
         <label for="{{ form.password.id_for_label }}">Contraseña</label>
-        {{ form.password }}{{ form.password.errors }}
+        <div class="campo-clave">{{ form.password }}<button type="button" class="ver-clave" data-ver="id_password" aria-label="Mostrar contraseña" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>{{ form.password.errors }}
       </div>
       <button class="btn btn-luz btn-ancho" type="submit">Iniciar sesión</button>
     </form>
@@ -23,3 +23,4 @@
   </section>
 </div>
 {% endblock %}
+{% block js %}<script src="{% load static %}{% static 'suscripciones/acceso.js' %}?v=1" defer></script>{% endblock %}

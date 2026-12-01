@@ -4,13 +4,7 @@
 {% block cuerpo %}
 <main>
   <section class="heroe" aria-labelledby="titulo-heroe">
-    <div class="muro" aria-hidden="true">
-      {% for fila in muro %}
-      <div class="muro-fila">
-        {% for titulo, archivo in fila %}<img src="{% static 'suscripciones/img/'|add:archivo|add:'.webp' %}" alt="" width="180" height="270" decoding="async">{% endfor %}
-      </div>
-      {% endfor %}
-    </div>
+    {% include 'suscripciones/_muro.html' with filas=muro %}
 
     <div class="heroe-contenido">
       <h1 id="titulo-heroe">Historias para soñar, sin límites</h1>

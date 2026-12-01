@@ -1,0 +1,7 @@
+{% load static %}<div class="muro" aria-hidden="true">
+  {% for fila in filas %}
+  <div class="muro-fila">
+    {% for titulo, archivo in fila %}<img src="{% static 'suscripciones/img/'|add:archivo|add:'.webp' %}" alt="" width="180" height="270" decoding="async">{% endfor %}
+  </div>
+  {% endfor %}
+</div>

@@ -336,3 +336,47 @@ th { color: var(--hielo); font-weight: 600; }
 .pie > * { position: relative; }
 .pie-marca { display: inline-flex; align-items: center; gap: 10px; font: 700 26px var(--display); margin-bottom: 18px; }
 .pie p { margin: 18px 0 0; color: var(--luna); text-shadow: 0 1px 10px rgba(2, 8, 24, .9); }
+
+/* ---------- Acceso: panel y campos que reaccionan ---------- */
+.acceso-panel { animation: aparecer .7s ease-out both; transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+.acceso-panel:hover, .acceso-panel:focus-within {
+  transform: translateY(-6px); border-color: rgba(163, 220, 255, .45);
+  box-shadow: 0 36px 90px rgba(0, 0, 0, .55), 0 0 50px rgba(93, 189, 255, .22);
+}
+.campo input { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease; }
+.campo input:hover { transform: translateY(-2px); border-color: rgba(163, 220, 255, .55); box-shadow: 0 0 18px rgba(93, 189, 255, .18); }
+.campo input:focus { transform: translateY(-2px); background: rgba(13, 42, 92, .8); }
+.acceso-panel .btn-luz:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(93, 189, 255, .5); }
+.campo-clave { position: relative; }
+.campo-clave input { padding-right: 52px; }
+.ver-clave {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px;
+  display: grid; place-items: center; border: 0; border-radius: 10px; background: transparent; color: var(--tenue); cursor: pointer;
+}
+.ver-clave:hover, .ver-clave[aria-pressed="true"] { color: var(--hielo); background: rgba(163, 220, 255, .1); }
+.ver-clave svg { width: 20px; height: 20px; }
+.ayuda-vivo { margin: 6px 0 0; min-height: 0; font-size: 14px; color: var(--tenue); }
+.ayuda-vivo:empty { display: none; }
+.ayuda-vivo.ok { color: #7fe0b0; }
+.ayuda-vivo.mal { color: #f6a3ae; }
+.campo input.campo-ok { border-color: rgba(127, 224, 176, .7); }
+.campo input.campo-mal { border-color: rgba(246, 163, 174, .8); }
+.fuerza { height: 4px; margin-top: 8px; border-radius: 4px; background: rgba(234, 244, 255, .1); overflow: hidden; }
+.fuerza span { display: block; height: 100%; width: 0; border-radius: 4px; background: #f6a3ae; transition: width .25s, background .25s; }
+.fuerza span[data-nivel="2"] { background: var(--estrella); }
+.fuerza span[data-nivel="3"], .fuerza span[data-nivel="4"] { background: #7fe0b0; }
+
+/* ---------- Planes interactivos ---------- */
+.plan { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; overflow: hidden; }
+.plan::after {
+  /* luz que sigue al cursor */
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s;
+  background: radial-gradient(260px circle at var(--x, 50%) var(--y, 0%), rgba(163, 220, 255, .16), transparent 60%);
+}
+.plan:hover, .plan:focus-within, .plan.tocado { transform: translateY(-10px); border-color: var(--hielo); box-shadow: 0 0 0 1px var(--hielo), 0 26px 70px rgba(93, 189, 255, .3); }
+.plan-destacado:hover, .plan-destacado:focus-within, .plan-destacado.tocado { transform: translateY(-16px); }
+.plan:hover::after, .plan:focus-within::after, .plan.tocado::after { opacity: 1; }
+.plan:hover .btn-borde, .plan:focus-within .btn-borde, .plan.tocado .btn-borde { background: linear-gradient(90deg, var(--hielo-fuerte), var(--hielo)); color: #04122e; border-color: transparent; }
+.plan-etiqueta { z-index: 1; }
+.plan { overflow: visible; }
+.plan::after { border-radius: inherit; }
