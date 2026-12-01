@@ -12,13 +12,14 @@ PLANES = [
 
 def crear_planes(apps, schema_editor):
     Plan = apps.get_model('suscripciones', 'Plan')
+    db = schema_editor.connection.alias  # escribir en la base que se está migrando
     for datos in PLANES:
-        Plan.objects.get_or_create(nombre=datos['nombre'], defaults=datos)
+        Plan.objects.using(db).get_or_create(nombre=datos['nombre'], defaults=datos)
 
 
 def borrar_planes(apps, schema_editor):
     Plan = apps.get_model('suscripciones', 'Plan')
-    Plan.objects.filter(nombre__in=[p['nombre'] for p in PLANES]).delete()
+    Plan.objects.using(schema_editor.connection.alias).filter(nombre__in=[p['nombre'] for p in PLANES]).delete()
 
 
 class Migration(migrations.Migration):

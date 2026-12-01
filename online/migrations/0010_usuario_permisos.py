@@ -3,7 +3,7 @@ from django.db import migrations, models
 
 def sincronizar_superusuarios(apps, schema_editor):
     Usuario = apps.get_model('online', 'Usuario')
-    Usuario.objects.filter(admin=True).update(is_superuser=True)
+    Usuario.objects.using(schema_editor.connection.alias).filter(admin=True).update(is_superuser=True)
 
 
 class Migration(migrations.Migration):

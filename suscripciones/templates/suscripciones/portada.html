@@ -15,7 +15,7 @@
     <div class="heroe-contenido">
       <h1 id="titulo-heroe">Historias para soñar, sin límites</h1>
       <p class="heroe-texto">Shrek, Chimuelo, Po y todos tus mundos favoritos de DreamWorks en un solo lugar.</p>
-      <p class="heroe-precio">Planes desde ${{ planes.0.precio|intcomma }} al mes. Cancela cuando quieras.</p>
+      <p class="heroe-precio">{% if planes %}Planes desde ${{ planes.0.precio|intcomma }} al mes. {% endif %}Cancela cuando quieras.</p>
       <div class="heroe-acciones">
         <a class="btn btn-luz btn-grande" href="#planes">Ver planes</a>
         <a class="btn btn-borde btn-grande" href="{% url 'Login' %}">Iniciar sesión</a>
@@ -24,6 +24,9 @@
     </div>
   </section>
   <div class="arco" aria-hidden="true"></div>
+
+  <div class="mundo">
+  <div class="estrellas" aria-hidden="true"></div>
 
   <section class="seccion" aria-labelledby="titulo-ranking">
     <div class="contenedor ranking">
@@ -85,18 +88,23 @@
     </div>
   </section>
 
-</main>
-
-<footer class="pie">
-  <div class="contenedor pie-grid">
+  <footer class="pie">
+  <div class="contenedor">
+    <a class="pie-marca" href="#titulo-heroe"><span class="marca-luna" aria-hidden="true"></span>DreamWorks</a>
+    <div><a class="btn btn-borde" href="#top" id="volver-arriba">Volver al inicio</a></div>
     <p>DreamWorks streaming · Proyecto académico de Programación Back End</p>
   </div>
 </footer>
+  </div>
+</main>
 {% endblock %}
 
 {% block js %}
 <script>
   (function () {
+    document.getElementById('volver-arriba').addEventListener('click', function (e) {
+      e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
     var pista = document.getElementById('ranking');
     document.querySelectorAll('[data-mover]').forEach(function (b) {
       b.addEventListener('click', function () {
