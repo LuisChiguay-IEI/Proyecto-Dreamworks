@@ -14,6 +14,7 @@
       {% if pago.tarjeta %}<dt>Tarjeta</dt><dd>terminada en {{ pago.tarjeta }}</dd>{% endif %}
     </dl>
     <a class="btn btn-luz" href="{% url 'peliculas:catalogo' %}">Empezar a ver</a>
+    <p class="checkout-nota" style="margin-top:16px">Si abriste Webpay en otra pestaña, ya puedes cerrar esta: la página de pago de DreamWorks también se actualizó.</p>
   {% elif pago and pago.estado == 'anulado' %}
     <div class="sello sello-no" aria-hidden="true">×</div>
     <h1>Cancelaste el pago</h1>

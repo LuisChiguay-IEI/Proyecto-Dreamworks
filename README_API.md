@@ -100,7 +100,7 @@ Ejemplo de respuesta de `POST /api/suscripciones/`:
 }
 ```
 
-Para pagar, se abre `checkout_url` en el navegador.
+Para pagar, se abre `checkout_url` en el navegador: es la página de pago de DreamWorks, con el resumen y la tarjeta de prueba. Desde ahí Webpay se abre en otra pestaña, y la página se actualiza sola consultando `GET /pagos/webpay/estado/<token>/`.
 
 ## 4. Flujo de pago con Webpay Plus
 

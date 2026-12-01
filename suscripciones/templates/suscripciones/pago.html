@@ -1,0 +1,126 @@
+{% extends 'suscripciones/base.html' %}
+{% load pesos %}
+{% block titulo %}Pagar plan {{ pago.suscripcion.plan.nombre }}{% endblock %}
+{% block contenido %}
+<div class="pagina-titulo">
+  <h1>Paga tu plan {{ pago.suscripcion.plan.nombre }}</h1>
+  <p>Webpay se abre en otra pestaña. Esta página se actualiza sola cuando termines de pagar.</p>
+</div>
+
+<div class="checkout" data-estado-url="{% url 'suscripciones:webpay_estado' pago.token %}" data-estado="{{ pago.estado }}">
+  <section class="checkout-resumen" aria-labelledby="titulo-resumen">
+    <h2 id="titulo-resumen">Resumen</h2>
+    <dl class="resumen-lista">
+      <dt>Plan</dt><dd>{{ pago.suscripcion.plan.nombre }} · {{ pago.suscripcion.plan.duracion_dias }} días</dd>
+      <dt>Total</dt><dd class="resumen-total">${{ pago.monto|clp }}</dd>
+      <dt>Orden de compra</dt><dd>{{ pago.orden_compra }}</dd>
+    </dl>
+
+    <div class="estado-pago" id="estado-pago" aria-live="polite">
+      <span class="estado-punto"></span>
+      <div>
+        <strong id="estado-titulo">Esperando tu pago</strong>
+        <p id="estado-detalle">Completa el pago en la pestaña de Webpay.</p>
+      </div>
+    </div>
+
+    <ol class="pasos">
+      <li id="paso-1" class="paso-activo"><strong>Abre Webpay</strong> con el botón de abajo.</li>
+      <li id="paso-2">Paga con la <strong>tarjeta de prueba</strong> de esta página.</li>
+      <li id="paso-3">Vuelve a esta pestaña: <strong>se actualiza sola</strong>.</li>
+    </ol>
+
+    <form id="form-webpay" method="post" action="{{ pago.url_webpay }}" target="_blank" rel="opener">
+      <input type="hidden" name="token_ws" value="{{ pago.token }}">
+      <button type="submit" class="btn btn-luz btn-ancho btn-grande" id="boton-webpay">Abrir Webpay en otra pestaña</button>
+    </form>
+    <a class="btn btn-luz btn-ancho btn-grande" id="boton-catalogo" href="{% url 'peliculas:catalogo' %}" hidden>Empezar a ver</a>
+    <a class="btn btn-borde btn-ancho" id="boton-reintentar" href="{% url 'suscripciones:planes' %}" hidden>Volver a los planes</a>
+  </section>
+
+  <section class="checkout-tarjeta" aria-labelledby="titulo-tarjeta">
+    <h2 id="titulo-tarjeta">Tarjeta de prueba</h2>
+    <p class="checkout-nota">Es el ambiente de pruebas de Transbank: no se cobra dinero real.</p>
+    <div class="tarjeta-visual" aria-hidden="true">
+      <span class="tarjeta-chip"></span>
+      <span class="tarjeta-numero">4051 8856 0044 6623</span>
+      <span class="tarjeta-pie"><span>DREAMWORKS PRUEBA</span><span>VISA</span></span>
+    </div>
+    <ul class="datos-prueba">
+      <li><span>Número</span><code>4051 8856 0044 6623</code><button type="button" class="copiar" data-copiar="4051885600446623">Copiar</button></li>
+      <li><span>CVV</span><code>123</code><button type="button" class="copiar" data-copiar="123">Copiar</button></li>
+      <li><span>Vencimiento</span><code>12/30</code><span class="dato-extra">o cualquier fecha futura</span></li>
+      <li><span>RUT (si lo pide)</span><code>11.111.111-1</code><button type="button" class="copiar" data-copiar="11111111-1">Copiar</button></li>
+      <li><span>Clave</span><code>123</code><button type="button" class="copiar" data-copiar="123">Copiar</button></li>
+    </ul>
+    <p class="checkout-nota">¿Quieres probar un rechazo? Usa la MasterCard <code>5186 0595 5959 0568</code>.</p>
+  </section>
+</div>
+{% endblock %}
+
+{% block js %}
+<script>
+(function () {
+  var caja = document.querySelector('.checkout');
+  var url = caja.dataset.estadoUrl;
+  var titulo = document.getElementById('estado-titulo');
+  var detalle = document.getElementById('estado-detalle');
+  var estadoBox = document.getElementById('estado-pago');
+  var formWebpay = document.getElementById('form-webpay');
+  var reloj = null;
+
+  // Copiar datos de la tarjeta
+  document.querySelectorAll('.copiar').forEach(function (b) {
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(b.dataset.copiar).then(function () {
+        b.textContent = 'Copiado'; b.classList.add('copiado');
+        setTimeout(function () { b.textContent = 'Copiar'; b.classList.remove('copiado'); }, 1500);
+      });
+    });
+  });
+
+  function paso(n) {
+    [1, 2, 3].forEach(function (i) {
+      var li = document.getElementById('paso-' + i);
+      li.classList.toggle('paso-hecho', i < n);
+      li.classList.toggle('paso-activo', i === n);
+    });
+  }
+
+  function mostrar(datos) {
+    estadoBox.dataset.estado = datos.estado;
+    if (datos.estado === 'iniciado') return;
+    clearInterval(reloj);
+    formWebpay.hidden = true;
+    if (datos.estado === 'aprobado') {
+      titulo.textContent = '¡Pago aprobado!';
+      detalle.textContent = 'Tu suscripción está activa hasta el ' + datos.acceso_hasta + '.';
+      document.getElementById('boton-catalogo').hidden = false;
+      paso(4);
+    } else {
+      titulo.textContent = datos.estado === 'anulado' ? 'Cancelaste el pago' : 'El pago no fue aprobado';
+      detalle.textContent = 'No se hizo ningún cargo. Puedes intentarlo de nuevo.';
+      document.getElementById('boton-reintentar').hidden = false;
+    }
+  }
+
+  function consultar() {
+    fetch(url, { headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.json(); }).then(mostrar).catch(function () {});
+  }
+
+  formWebpay.addEventListener('submit', function () {
+    paso(2);
+    titulo.textContent = 'Webpay está abierto en otra pestaña';
+    detalle.textContent = 'Paga allí con la tarjeta de prueba. Te avisaremos aquí apenas termine.';
+    clearInterval(reloj);
+    reloj = setInterval(consultar, 3000);
+  });
+  // Al volver a esta pestaña, revisar al tiro.
+  window.addEventListener('focus', consultar);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) consultar(); });
+
+  mostrar({ estado: caja.dataset.estado, acceso_hasta: '{{ pago.suscripcion.fecha_fin|date:"d-m-Y" }}' });
+})();
+</script>
+{% endblock %}

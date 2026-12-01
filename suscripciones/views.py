@@ -1,7 +1,7 @@
 """Páginas web de planes y el retorno desde Webpay."""
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.http import Http404
+from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.csrf import csrf_exempt
@@ -77,11 +77,23 @@ def pagar(request, plan_id):
 
 
 def ir_a_webpay(request, token):
-    """Envía el navegador a Webpay con un formulario POST (token_ws), como pide Transbank."""
-    pago = get_object_or_404(Pago, token=token)
-    if pago.estado != 'iniciado' or not pago.url_webpay:
-        raise Http404('Este pago ya fue procesado.')
-    return render(request, 'suscripciones/redirigir.html', {'pago': pago})
+    """
+    Página de pago dentro de DreamWorks: resumen, tarjeta de prueba y botón que abre
+    Webpay en otra pestaña. El estado del pago se actualiza solo (ver pago_estado).
+    """
+    pago = get_object_or_404(Pago.objects.select_related('suscripcion__plan'), token=token)
+    return render(request, 'suscripciones/pago.html', {'pago': pago, 'tiene_acceso': tiene_acceso(request.user)})
+
+
+def pago_estado(request, token):
+    """Estado actual del pago en JSON (la página de pago lo consulta cada pocos segundos)."""
+    pago = get_object_or_404(Pago.objects.select_related('suscripcion'), token=token)
+    fin = pago.suscripcion.fecha_fin
+    return JsonResponse({
+        'estado': pago.estado,
+        'estado_texto': pago.get_estado_display(),
+        'acceso_hasta': fin.strftime('%d-%m-%Y') if fin and pago.estado == 'aprobado' else None,
+    })
 
 
 @csrf_exempt  # Transbank vuelve desde su dominio, sin token CSRF.
