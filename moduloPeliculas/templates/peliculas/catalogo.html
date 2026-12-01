@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DreamWorks · Catálogo de películas</title>
-  <link rel="stylesheet" href="{% static 'peliculas/catalogo.css' %}?v=grande-30">
+  <link rel="stylesheet" href="{% static 'peliculas/catalogo.css' %}?v=tipo-31">
   <script src="{% static 'peliculas/catalogo.js' %}?v=vivo-1" defer></script>
 </head>
 <body>
@@ -27,9 +27,10 @@
       </nav>
       {% if user.is_authenticated %}
       <div class="perfil-nav perfil-{{ user.tema }}">
-        <span class="perfil-avatar" title="{{ user.perfil }}" aria-hidden="true">{{ user.nombre|default:user.usuario|slice:":1"|upper }}<span class="perfil-luna"></span></span>
+        <span class="perfil-avatar" title="{{ user.perfil }}">{{ user.nombre|default:user.usuario|slice:":1"|upper }}<span class="perfil-luna" aria-hidden="true"></span></span>
         <div class="perfil-texto">
-          <span class="perfil-nombre">{{ user.nombre|default:user.usuario }} <span class="perfil-tipo">{{ user.perfil }}</span></span>
+          <span class="perfil-nombre">{{ user.nombre|default:user.usuario }}</span>
+          <span class="perfil-tipo">{{ user.perfil }}</span>
           <form method="post" action="{% url 'Logout' %}" class="perfil-salir">{% csrf_token %}<button type="submit">Cerrar sesión</button></form>
         </div>
       </div>
