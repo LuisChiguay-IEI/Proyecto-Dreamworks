@@ -107,6 +107,8 @@ button, input { font: inherit; }
 }
 .correo-form input::placeholder { color: var(--tenue); }
 .correo-form .btn { min-height: 56px; padding: 0 30px; font-size: 18px; }
+.heroe-acciones { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn-grande { min-height: 56px; min-width: 200px; padding: 0 32px; font-size: 18px; }
 .correo-ayuda { margin: 12px 0 0; font-size: 14px; color: var(--tenue); }
 .correo-ayuda a { color: var(--luna); text-decoration: underline; text-underline-offset: 3px; }
 
@@ -276,6 +278,7 @@ th { color: var(--hielo); font-weight: 600; }
   .barra { padding: 14px 18px; }
   .barra .ocultar-movil { display: none; }
   .correo-form { flex-direction: column; }
+  .heroe-acciones .btn { width: 100%; }
   .heroe { padding-top: 100px; }
   .ranking-pista { grid-auto-columns: 190px; }
   .ranking-numero { font-size: 110px; margin-right: -20px; }
