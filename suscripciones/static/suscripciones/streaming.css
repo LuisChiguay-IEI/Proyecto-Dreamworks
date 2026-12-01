@@ -401,5 +401,3 @@ th { color: var(--hielo); font-weight: 600; }
 .incluye li:hover .icono { transform: translateY(-3px) scale(1.08); background: rgba(163, 220, 255, .22); }
 .incluye li strong { transition: color .2s; }
 .incluye li:hover strong { color: var(--hielo); }
-.heroe h1 { transition: text-shadow .4s; }
-.heroe h1:hover { text-shadow: 0 0 60px rgba(163, 220, 255, .6), 0 4px 18px rgba(0, 0, 0, .5); }
