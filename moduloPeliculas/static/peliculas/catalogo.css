@@ -1116,10 +1116,10 @@ footer {
     background: linear-gradient(180deg, #2969bc, #153a7b);
     border-color: #a9e4ff;
     box-shadow: 0 0 14px #66bfffaa, inset 0 0 8px #b7e6ff88;
-    color: #fff; text-shadow: none; padding-bottom: 8px
+    color: #fff; text-shadow: none
 }
 .nav nav a:hover { transform: translateY(-2px) }
-.nav nav a.nav-active, .nav nav a[aria-current="page"] { border-bottom: 1px solid #a9e4ff }
+.nav nav a.nav-active, .nav nav a[aria-current="page"] { border: 1px solid #a9e4ff }
 .nav nav .profile { background: transparent; color: #bfcee2; border-color: transparent; padding-inline: 8px }
 .nav-logout { margin: 0 }
 .nav-logout button { cursor: pointer }
@@ -1132,17 +1132,20 @@ footer {
 }
 .nav nav::-webkit-scrollbar { display: none }
 .nav nav > * { flex: none }
-@media (max-width: 1750px) {
-    .nav nav { gap: 6px }
-    .nav nav a { padding: 7px 11px; font-size: 13px }
-}
+/* Pestañas más grandes, que se ajustan según el espacio */
+.nav nav { gap: 7px }
+.nav nav a { padding: 9px 13px; font-size: 14px; font-weight: 600; letter-spacing: .01em }
+.perfil-tipo { display: none }
+.nav { gap: 14px; padding-inline: 3% }
+.nav .logo { font-size: 21px }
+@media (max-width: 1300px) { .nav nav { gap: 6px } .nav nav a { padding: 8px 12px; font-size: 13.5px } }
 @media (max-width: 1650px) {
     .perfil-tipo { display: none }
     .nav { gap: 14px; padding-inline: 3% }
     .nav .logo { font-size: 21px }
 }
-@media (max-width: 1150px) {
-    .nav nav a, .nav-logout button { padding: 6px 11px; font-size: 12.5px }
+@media (max-width: 1100px) {
+    .nav nav a, .nav-logout button { padding: 7px 11px; font-size: 13px }
 }
 @media (max-width: 700px) {
     .nav nav { gap: 6px }
