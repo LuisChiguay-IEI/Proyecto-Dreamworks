@@ -14,6 +14,16 @@ API REST hecha con **Django REST Framework** para la plataforma de streaming Dre
 
 ---
 
+## 0. Cómo funciona el sitio (tipo Netflix)
+
+- **Portada (`/`)**: quien entra sin sesión ve la portada con los planes y los botones *Iniciar sesión* y *Suscribirme*.
+- **Cuenta sin suscripción**: al iniciar sesión se le envía a `/planes/` para pagar con Webpay.
+- **Cuenta con suscripción vigente**: entra al sitio completo (catálogo, favoritos, historial y centro de ayuda).
+- **Administradores y técnicos**: entran sin suscripción, porque son el equipo que atiende el centro de ayuda.
+- Se eliminó el **modo invitado**.
+
+El control se hace en `suscripciones/middleware.py`.
+
 ## 1. Ejecutar en local
 
 ```powershell
@@ -131,5 +141,7 @@ La carpeta `bruno/` tiene la colección con todas las peticiones. En Bruno: *Ope
    - `DJANGO_SECRET_KEY` = una clave larga y aleatoria
    - `DJANGO_DEBUG` = `False`
    - (opcional) `DJANGO_SUPERUSER_USUARIO`, `DJANGO_SUPERUSER_CORREO` y `DJANGO_SUPERUSER_PASSWORD` para crear el administrador automáticamente
+
+**Datos persistentes:** con `DATABASE_URL` configurada, los datos quedan en PostgreSQL y no se pierden entre deploys. En el primer deploy, `build.sh` ejecuta `importar_sqlite`, que copia a PostgreSQL las cuentas, películas, consultas y reseñas que ya existían en `db.sqlite3`. En los deploys siguientes no vuelve a importar, así que no pisa los datos nuevos.
 
 `build.sh` instala las dependencias, ejecuta `collectstatic` y `migrate`, asigna los permisos de Guardian y crea el administrador si definieron esas variables.

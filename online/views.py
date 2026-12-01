@@ -63,7 +63,7 @@ def logout_view(request):
     Vista personalizada para logout
     """
     logout(request)
-    return redirect('peliculas:catalogo')
+    return redirect('portada')
 
 # Vista de inicio de usuario
 @login_required

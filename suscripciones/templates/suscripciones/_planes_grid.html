@@ -1,0 +1,25 @@
+{% load humanize %}
+<section class="planes-grid" id="planes">
+  {% for plan in planes %}
+  <article class="plan {% if plan.pk == plan_elegido %}plan-destacado{% elif not plan_elegido and forloop.counter == 2 %}plan-destacado{% endif %}">
+    {% if plan.pk == plan_elegido %}<span class="plan-etiqueta">Tu elección</span>{% elif not plan_elegido and forloop.counter == 2 %}<span class="plan-etiqueta">Más elegido</span>{% endif %}
+    <h2>{{ plan.nombre }}</h2>
+    <p class="plan-precio">${{ plan.precio|intcomma }} <small>/ {{ plan.duracion_dias }} días</small></p>
+    <p class="plan-desc">{{ plan.descripcion }}</p>
+    <ul>
+      <li>Calidad {{ plan.get_calidad_display }}</li>
+      <li>{{ plan.pantallas }} pantalla{{ plan.pantallas|pluralize }} a la vez</li>
+      <li>Catálogo completo y centro de ayuda</li>
+    </ul>
+    {% if user.is_authenticated %}
+      <form method="post" action="{% url 'suscripciones:pagar' plan.pk %}">{% csrf_token %}
+        <button type="submit" class="boton">Pagar con Webpay</button>
+      </form>
+    {% else %}
+      <a class="boton" href="{% url 'Register' %}?next={% filter urlencode:'' %}{% url 'suscripciones:planes' %}?plan={{ plan.pk }}{% endfilter %}">Suscribirme</a>
+    {% endif %}
+  </article>
+  {% empty %}
+  <p>No hay planes disponibles por ahora.</p>
+  {% endfor %}
+</section>

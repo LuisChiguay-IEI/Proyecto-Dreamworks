@@ -46,3 +46,21 @@
 .aviso { margin: 0 0 8px; padding: 10px 16px; border-radius: 12px; background: #0b2a55; border: 1px solid #66bfff66; }
 .aviso-error { background: #4a1820; border-color: #c75a68; }
 .aviso-success { background: #123d2a; border-color: #4bb37d; }
+
+/* Portada tipo Netflix */
+.portada-hero { text-align: center; display: grid; justify-items: center; gap: 14px; padding: 26px 16px 10px;
+  background: linear-gradient(0deg, #06152de6, transparent 70%), url('../peliculas/nubes-centrales.png') center 58%/cover no-repeat; border-radius: 22px; }
+.portada-hero .hero-logo { width: min(340px, 60vw); height: auto; max-height: 230px; object-fit: contain; }
+.portada-hero h1 { font: 700 clamp(28px, 4.4vw, 46px) Georgia, serif; margin: 0; max-width: 760px; }
+.portada-hero p { color: var(--muted); max-width: 620px; margin: 0; }
+.portada-acciones { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+.portada-acciones .boton, .portada-acciones .boton-secundario { width: auto; min-width: 190px; }
+.planes-intro h2 { font: 700 clamp(24px, 3vw, 32px) Georgia, serif; margin: 4px 0 8px; }
+.portada-faq { max-width: 760px; width: 100%; margin: 0 auto; display: grid; gap: 10px; }
+.portada-faq details { padding: 14px 18px; border-radius: 14px; background: #0b2a55aa; border: 1px solid #a8d6ff30; }
+.portada-faq summary { cursor: pointer; font-weight: 700; }
+.portada-faq p { color: var(--muted); margin: 10px 0 0; }
+.suscripcion-acciones { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.suscripcion-acciones .boton { width: auto; }
+.planes-subtitulo { text-align: center; color: var(--muted); margin: -14px 0 0; }
+.nav-logout button { background: transparent; border: 1px solid #8fb6d6; color: #e7f4ff; border-radius: 22px; padding: 7px 14px; }

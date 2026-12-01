@@ -4,7 +4,7 @@
 {% block contenido %}
 <section class="planes-intro">
   <p class="eyebrow">DREAMWORKS STREAMING</p>
-  <h1>Elige tu plan</h1>
+  <h1>{% if actual %}Tu suscripción{% else %}Elige tu plan para entrar{% endif %}</h1>
   <p>Todo el catálogo de DreamWorks, cuando quieras. Pagas mes a mes con Webpay y puedes cancelar cuando quieras.</p>
 </section>
 
@@ -19,40 +19,19 @@
       <p>Activa hasta el <strong>{{ actual.fecha_fin|date:"j \d\e F \d\e Y" }}</strong>. Si pagas otro mes, los días se suman.</p>
     {% endif %}
   </div>
-  {% if actual.estado == 'activa' %}
-  <form method="post" action="{% url 'suscripciones:cancelar' actual.pk %}">{% csrf_token %}
-    <button type="submit" class="boton-secundario">Cancelar renovación</button>
-  </form>
-  {% endif %}
+  <div class="suscripcion-acciones">
+    <a class="boton" href="{% url 'peliculas:catalogo' %}">Ir al catálogo →</a>
+    {% if actual.estado == 'activa' %}
+    <form method="post" action="{% url 'suscripciones:cancelar' actual.pk %}">{% csrf_token %}
+      <button type="submit" class="boton-secundario">Cancelar renovación</button>
+    </form>
+    {% endif %}
+  </div>
 </section>
+<p class="planes-subtitulo">¿Quieres sumar otro mes o cambiar de plan? Paga uno nuevo y los días se suman al final.</p>
 {% endif %}
 
-<section class="planes-grid">
-  {% for plan in planes %}
-  <article class="plan {% if forloop.counter == 2 %}plan-destacado{% endif %}">
-    {% if forloop.counter == 2 %}<span class="plan-etiqueta">Más elegido</span>{% endif %}
-    <h2>{{ plan.nombre }}</h2>
-    <p class="plan-precio">${{ plan.precio|intcomma }} <small>/ {{ plan.duracion_dias }} días</small></p>
-    <p class="plan-desc">{{ plan.descripcion }}</p>
-    <ul>
-      <li>Calidad {{ plan.get_calidad_display }}</li>
-      <li>{{ plan.pantallas }} pantalla{{ plan.pantallas|pluralize }} a la vez</li>
-      <li>Catálogo completo sin anuncios</li>
-    </ul>
-    {% if user.is_authenticated and not user.es_invitado %}
-      <form method="post" action="{% url 'suscripciones:pagar' plan.pk %}">{% csrf_token %}
-        <button type="submit" class="boton">Pagar con Webpay</button>
-      </form>
-    {% elif user.is_authenticated %}
-      <p class="plan-nota">Crea una cuenta para suscribirte.</p>
-    {% else %}
-      <a class="boton" href="{% url 'Login' %}?next={{ request.path|urlencode }}">Inicia sesión para suscribirte</a>
-    {% endif %}
-  </article>
-  {% empty %}
-  <p>No hay planes disponibles por ahora.</p>
-  {% endfor %}
-</section>
+{% include 'suscripciones/_planes_grid.html' %}
 
 {% if pagos %}
 <section class="historial-pagos">

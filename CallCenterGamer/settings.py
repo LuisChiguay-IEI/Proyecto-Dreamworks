@@ -83,6 +83,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'online.middleware.ServerSessionMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
+    'suscripciones.middleware.AccesoSuscriptoresMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
@@ -114,6 +115,13 @@ WSGI_APPLICATION = 'CallCenterGamer.wsgi.application'
 # En el computador local, si no existe DATABASE_URL, se sigue usando SQLite.
 if os.environ.get('DATABASE_URL'):
     DATABASES = {'default': dj_database_url.config(conn_max_age=600)}
+    # Copia de los datos originales del proyecto (db.sqlite3 del repositorio).
+    # Solo se usa una vez, para importarlos a PostgreSQL (manage.py importar_sqlite).
+    if (BASE_DIR / 'db.sqlite3').exists():
+        DATABASES['legacy'] = {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
 else:
     DATABASES = {
         'default': {

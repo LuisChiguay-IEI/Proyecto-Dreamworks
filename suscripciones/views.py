@@ -11,11 +11,33 @@ from . import services, webpay
 from .models import Pago, Plan, Suscripcion
 
 
-def planes(request):
-    contexto = {'planes': Plan.objects.filter(activo=True), 'actual': None, 'pagos': []}
+def tiene_acceso(usuario):
+    """True si la cuenta puede entrar al sitio: equipo de DreamWorks o suscripción vigente."""
+    if not usuario.is_authenticated or usuario.es_invitado:
+        return False
+    return usuario.admin or usuario.tecnico or Suscripcion.vigente_de(usuario) is not None
+
+
+def portada(request):
+    """Portada tipo Netflix: iniciar sesión o suscribirse."""
+    if tiene_acceso(request.user):
+        return redirect('peliculas:catalogo')
     if request.user.is_authenticated:
-        contexto['actual'] = Suscripcion.vigente_de(request.user)
-        contexto['pagos'] = Pago.objects.filter(usuario=request.user).select_related('suscripcion__plan')[:10]
+        return redirect('suscripciones:planes')
+    return render(request, 'suscripciones/portada.html', {'planes': Plan.objects.filter(activo=True)})
+
+
+def planes(request):
+    if not request.user.is_authenticated:
+        return redirect(reverse('portada') + '#planes')
+    plan_elegido = request.GET.get('plan', '')
+    contexto = {
+        'planes': Plan.objects.filter(activo=True),
+        'actual': Suscripcion.vigente_de(request.user),
+        'pagos': Pago.objects.filter(usuario=request.user).select_related('suscripcion__plan')[:10],
+        'tiene_acceso': tiene_acceso(request.user),
+        'plan_elegido': int(plan_elegido) if plan_elegido.isdigit() else None,
+    }
     return render(request, 'suscripciones/planes.html', contexto)
 
 
@@ -48,7 +70,7 @@ def ir_a_webpay(request, token):
 def webpay_retorno(request):
     datos = request.POST if request.method == 'POST' else request.GET
     pago = services.procesar_retorno(datos)
-    return render(request, 'suscripciones/resultado.html', {'pago': pago})
+    return render(request, 'suscripciones/resultado.html', {'pago': pago, 'tiene_acceso': tiene_acceso(request.user)})
 
 
 @login_required

@@ -5,19 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block titulo %}Planes{% endblock %} · DreamWorks</title>
   <link rel="stylesheet" href="{% static 'peliculas/catalogo.css' %}?v=admin-22">
-  <link rel="stylesheet" href="{% static 'suscripciones/planes.css' %}?v=1">
+  <link rel="stylesheet" href="{% static 'suscripciones/planes.css' %}?v=2">
 </head>
 <body>
   <div class="catalog-shell">
     <header class="nav">
-      <a class="logo" href="{% url 'peliculas:catalogo' %}" aria-label="DreamWorks, inicio">☾ <span>DreamWorks</span></a>
+      <a class="logo" href="{% url 'portada' %}" aria-label="DreamWorks, inicio">☾ <span>DreamWorks</span></a>
       <nav aria-label="Navegación principal">
-        <a href="{% url 'peliculas:catalogo' %}">Inicio</a>
-        <a href="{% url 'suscripciones:planes' %}" class="nav-active">Planes</a>
         {% if user.is_authenticated %}
-          <span class="profile">{{ user.nombre|default:user.usuario }} · {{ user.perfil }}</span>
+          {% if tiene_acceso %}<a href="{% url 'peliculas:catalogo' %}">Ir al catálogo</a>{% endif %}
+          <span class="profile">{{ user.nombre|default:user.usuario }}</span>
+          <form method="post" action="{% url 'Logout' %}" class="nav-logout">{% csrf_token %}<button type="submit">Cerrar sesión</button></form>
         {% else %}
-          <a class="profile login-glow" href="{% url 'Login' %}?next={{ request.path|urlencode }}">Iniciar sesión</a>
+          <a href="{% url 'Register' %}">Crear cuenta</a>
+          <a class="profile login-glow" href="{% url 'Login' %}">Iniciar sesión</a>
         {% endif %}
       </nav>
     </header>

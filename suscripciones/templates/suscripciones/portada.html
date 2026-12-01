@@ -1,0 +1,28 @@
+{% extends 'suscripciones/base.html' %}
+{% load static %}
+{% block titulo %}Películas DreamWorks ilimitadas{% endblock %}
+{% block contenido %}
+<section class="portada-hero">
+  <img class="hero-logo" src="{% static 'peliculas/dreamworks.jpg' %}" alt="DreamWorks: niño pescando desde la luna">
+  <h1>Todas las películas de DreamWorks, cuando quieras</h1>
+  <p>Shrek, Cómo entrenar a tu dragón, Kung Fu Panda y mucho más. Elige un plan y cancela cuando quieras.</p>
+  <div class="portada-acciones">
+    <a class="boton" href="#planes">Ver planes</a>
+    <a class="boton-secundario" href="{% url 'Login' %}">Ya tengo cuenta</a>
+  </div>
+</section>
+
+<section class="planes-intro">
+  <p class="eyebrow">ELIGE TU PLAN</p>
+  <h2>Un plan para cada casa</h2>
+  <p>Al suscribirte accedes al catálogo completo, tus favoritos, tu historial y el centro de ayuda.</p>
+</section>
+
+{% include 'suscripciones/_planes_grid.html' %}
+
+<section class="portada-faq">
+  <details><summary>¿Cómo funciona?</summary><p>Creas tu cuenta, eliges un plan y pagas con Webpay. Tu suscripción dura 30 días y puedes renovarla o cancelarla cuando quieras.</p></details>
+  <details><summary>¿Ya tengo cuenta pero no suscripción?</summary><p>Inicia sesión y te llevaremos directo a los planes para activar tu acceso.</p></details>
+  <details><summary>¿Se cobra dinero real?</summary><p>No. Este es un proyecto académico que usa el ambiente de pruebas de Transbank.</p></details>
+</section>
+{% endblock %}

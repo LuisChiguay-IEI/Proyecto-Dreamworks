@@ -2,13 +2,14 @@ from django.contrib import admin
 from django.urls import path, include, re_path
 from django.conf import settings
 from django.views.static import serve
+from django.views.generic import RedirectView
 from rest_framework.routers import DefaultRouter
-from moduloPeliculas.views import catalogo
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView, TokenVerifyView
 from moduloPeliculas.api_views import PeliculaViewSet, ResenaViewSet
+from suscripciones.views import portada
 from suscripciones.api_views import PlanViewSet, SuscripcionViewSet, PagoViewSet
 from online.api_views import RegistroView, PerfilView
-from online.views import GestionarCaso, CerrarCaso, ValorarSolucion, AccesoInvitado, Index, Inicio, RegisterView, LoginView, ViewRespuestas, logout_view, AgregarNotaInterna, MarcarSolucion
+from online.views import GestionarCaso, CerrarCaso, ValorarSolucion, Index, Inicio, RegisterView, LoginView, ViewRespuestas, logout_view, AgregarNotaInterna, MarcarSolucion
 from administracion.views import NotasInternas, IndexAdmin, BorrarPregunta, GestionUsuarios, EliminarUsuario, ModificarPregunta, AnalyticsIA
 
 # Configuración de rutas para la API REST
@@ -27,9 +28,11 @@ urlpatterns = [
     path('NotasInternas/', NotasInternas, name='notas_internas'),
     path('Consulta/<int:idPregunta>/nota/', AgregarNotaInterna, name='agregar_nota_interna'),
     path('Consulta/<int:idPregunta>/solucion/<int:idRespuesta>/', MarcarSolucion, name='marcar_solucion'),
-    path('Invitado/', AccesoInvitado, name='invitado'),
+    # El modo invitado se eliminó: ahora se entra con una cuenta suscrita.
+    path('Invitado/', RedirectView.as_view(pattern_name='portada'), name='invitado'),
     path('admin/', admin.site.urls),
-    path('', catalogo, name='portada_catalogo'),
+    # Portada tipo Netflix: iniciar sesión o suscribirse
+    path('', portada, name='portada'),
     path('bienvenida/', Index, name='index'),
     path('Administracion/', IndexAdmin, name='administracion'),
     path('AnalyticsIA/', AnalyticsIA, name='analytics_ia'),
