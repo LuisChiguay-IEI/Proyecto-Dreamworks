@@ -20,7 +20,7 @@ class RegisterForm(forms.ModelForm):
         widgets = {
             'correo': forms.EmailInput(attrs={'placeholder': 'Ingrese su correo'}),
             'usuario': forms.TextInput(attrs={'placeholder': 'Ingrese su usuario'}),
-            'rut': forms.TextInput(attrs={'placeholder': 'Ingrese su rut'})
+            'rut': forms.TextInput(attrs={'placeholder': 'Ej: 12.345.678-5', 'required': True})
         }
 
     def clean_correo(self):
@@ -32,7 +32,7 @@ class RegisterForm(forms.ModelForm):
     def clean_rut(self):
         rut = re.sub(r'[.\s]', '', self.cleaned_data.get('rut') or '').upper()
         if not rut:
-            return None
+            raise forms.ValidationError('Ingrese su RUT, por ejemplo 12.345.678-5.')
         if not re.fullmatch(r'\d{7,8}-[0-9K]', rut):
             raise forms.ValidationError('Ingrese un RUT válido, por ejemplo 12.345.678-5.')
         cuerpo, dv = rut.split('-')
