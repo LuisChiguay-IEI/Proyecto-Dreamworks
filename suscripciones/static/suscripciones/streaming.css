@@ -196,6 +196,8 @@ button, input { font: inherit; }
 .faq summary::after { content: "+"; font-size: 30px; font-weight: 300; line-height: 1; transition: transform .2s; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details p { margin: 0; padding: 0 24px 22px; color: var(--tenue); max-width: 70ch; }
+.faq details[open] p { animation: desplegar .3s ease-out; }
+@keyframes desplegar { from { opacity: 0; transform: translateY(-6px); } }
 
 /* Llamado final */
 .final { text-align: center; padding: clamp(56px, 8vw, 96px) 20px; background: url('img/castillo.webp') center / cover no-repeat; position: relative; isolation: isolate; }

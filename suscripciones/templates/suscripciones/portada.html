@@ -97,6 +97,15 @@
     document.getElementById('volver-arriba').addEventListener('click', function (e) {
       e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' });
     });
+    // Preguntas frecuentes: una abierta a la vez y se cierran al quitar el mouse.
+    var preguntas = document.querySelectorAll('.faq details');
+    var conMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    preguntas.forEach(function (d) {
+      d.addEventListener('toggle', function () {
+        if (d.open) preguntas.forEach(function (otra) { if (otra !== d) otra.open = false; });
+      });
+      if (conMouse) d.addEventListener('mouseleave', function () { d.open = false; });
+    });
     var pista = document.getElementById('ranking');
     document.querySelectorAll('[data-mover]').forEach(function (b) {
       b.addEventListener('click', function () {
