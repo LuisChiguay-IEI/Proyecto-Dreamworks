@@ -10,7 +10,7 @@ API REST hecha con **Django REST Framework** para la plataforma de streaming Dre
 | Simple JWT | `/api/token/`, `/api/token/refresh/` y `/api/token/verify/`; todas las rutas privadas usan `Authorization: Bearer <token>` |
 | Django Guardian | Permisos **por objeto**: cada usuario ve y cancela solo *sus* suscripciones, ve solo *sus* pagos y edita o borra solo *sus* reseñas |
 | Integración externa | **Webpay Plus (Transbank, Chile)**, ambiente de integración: se paga con tarjetas de prueba |
-| Deploy | Render + PostgreSQL (`build.sh`, `render.yaml`) |
+| Deploy | Render + PostgreSQL en Supabase (`build.sh`, `render.yaml`) · https://proyecto-dreamworks.onrender.com |
 
 ---
 
@@ -50,7 +50,7 @@ Sin la variable `DATABASE_URL` se usa `db.sqlite3`. En Render se usa PostgreSQL.
 
 ## 3. Endpoints
 
-Base: `http://127.0.0.1:8000` en local o `https://TU-APP.onrender.com` en Render.
+Base: `http://127.0.0.1:8000` en local o **https://proyecto-dreamworks.onrender.com** en Render.
 
 ### Cuenta
 | Método | Ruta | Auth | Descripción |
@@ -77,6 +77,9 @@ Base: `http://127.0.0.1:8000` en local o `https://TU-APP.onrender.com` en Render
 | PUT / PATCH / DELETE | `/api/resenas/{id}/` | JWT | Solo el **autor** (permiso de Guardian `change_resena` o `delete_resena`) o un admin |
 
 ### Planes, suscripciones y pagos
+
+Además de la API, el sitio tiene su propia página de pago (`/pagos/webpay/ir/<token>/`): muestra el resumen y la tarjeta de prueba, abre Webpay en otra pestaña y se actualiza sola al terminar el pago.
+
 | Método | Ruta | Auth | Descripción |
 |---|---|---|---|
 | GET | `/api/planes/` | — | Planes Mensual ($4.990), Trimestral ($13.490) y Anual ($47.900), con su ahorro |
@@ -132,12 +135,12 @@ La carpeta `bruno/` tiene la colección con todas las peticiones. En Bruno: *Ope
 **Opción A (Blueprint):** Render → *New* → *Blueprint* → elegir el repositorio. `render.yaml` crea la base PostgreSQL y el servicio web.
 
 **Opción B (manual, como en la PPT 4):**
-1. Crear un **PostgreSQL** en Render y copiar su *Internal Database URL*.
+1. Crear la base PostgreSQL. En este proyecto usamos **Supabase**: *Connect → Direct → Session pooler*, agregando `?sslmode=require` al final. También sirve un PostgreSQL de Render con su *Internal Database URL*.
 2. Crear un **Web Service** desde el repositorio de GitHub:
    - Build Command: `bash build.sh`
    - Start Command: `gunicorn CallCenterGamer.wsgi:application`
 3. Variables de entorno:
-   - `DATABASE_URL` = la URL del paso 1
+   - `DATABASE_URL` = la URL del paso 1 (sin corchetes ni espacios)
    - `DJANGO_SECRET_KEY` = una clave larga y aleatoria
    - `DJANGO_DEBUG` = `False`
    - (opcional) `DJANGO_SUPERUSER_USUARIO`, `DJANGO_SUPERUSER_CORREO` y `DJANGO_SUPERUSER_PASSWORD` para crear el administrador automáticamente
