@@ -1,0 +1,23 @@
+meta {
+  name: Obtener token JWT
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/token/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "usuario": "cliente_demo",
+    "password": "Dreamworks2026!"
+  }
+}
+
+script:post-response {
+  bru.setEnvVar("token", res.body.access);
+  bru.setEnvVar("refresh", res.body.refresh);
+}

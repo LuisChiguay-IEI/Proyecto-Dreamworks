@@ -1,0 +1,15 @@
+meta {
+  name: Suscripcion actual
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/suscripciones/actual/
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

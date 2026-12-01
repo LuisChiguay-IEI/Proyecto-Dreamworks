@@ -1,7 +1,7 @@
 from django.db import models
 from django.core.validators import MaxLengthValidator
 from django.utils import timezone
-from django.contrib.auth.models import AbstractBaseUser, BaseUserManager
+from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
 
 class UserManager(BaseUserManager):
     def create_user(self, correo, usuario, password=None, **extra_fields):
@@ -35,7 +35,9 @@ class UserManager(BaseUserManager):
 
         return self.create_user(correo, usuario, password, **extra_fields)
 
-class Usuario(AbstractBaseUser):
+class Usuario(AbstractBaseUser, PermissionsMixin):
+    # PermissionsMixin agrega is_superuser, groups y user_permissions.
+    # Django Guardian los necesita para manejar permisos por objeto.
     nombre = models.CharField(
         verbose_name='Nombre',
         max_length=30,
@@ -104,8 +106,20 @@ class Usuario(AbstractBaseUser):
     def get_short_name(self):
         return self.usuario
 
+    def save(self, *args, **kwargs):
+        # is_superuser siempre refleja el campo admin del proyecto.
+        self.is_superuser = bool(self.admin)
+        update_fields = kwargs.get('update_fields')
+        if update_fields is not None and 'admin' in update_fields:
+            kwargs['update_fields'] = set(update_fields) | {'is_superuser'}
+        super().save(*args, **kwargs)
+
     def has_perm(self, perm, obj=None):
-        return self.is_active and self.admin
+        if self.is_active and self.admin:
+            return True
+        # Para el resto, consulta los backends (incluido Django Guardian,
+        # que revisa permisos sobre un objeto concreto).
+        return super().has_perm(perm, obj)
 
     def has_module_perms(self, app_label):
         return self.is_active and self.admin

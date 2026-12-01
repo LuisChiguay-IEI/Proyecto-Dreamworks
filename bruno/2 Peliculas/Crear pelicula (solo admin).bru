@@ -1,0 +1,31 @@
+meta {
+  name: Crear pelicula (solo admin)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/peliculas/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "nombre": "Megamente",
+    "estado": "estrenada",
+    "sucursal": "PlazaOeste",
+    "genero": "Comedia",
+    "clasificacion": "TE",
+    "duracion": 95,
+    "resena": "Un supervillano sin rival.",
+    "sala": 3,
+    "fecha_exhibicion": "2026-12-15",
+    "hora_exhibicion": "18:30:00",
+    "valor_ticket": 4990
+  }
+}

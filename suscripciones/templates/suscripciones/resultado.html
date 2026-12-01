@@ -1,0 +1,33 @@
+{% extends 'suscripciones/base.html' %}
+{% load humanize %}
+{% block titulo %}Resultado del pago{% endblock %}
+{% block contenido %}
+<section class="resultado">
+  {% if pago and pago.estado == 'aprobado' %}
+    <p class="eyebrow">PAGO APROBADO</p>
+    <h1>¡Bienvenido al plan {{ pago.suscripcion.plan.nombre }}!</h1>
+    <p>Tu suscripción está activa hasta el <strong>{{ pago.suscripcion.fecha_fin|date:"j \d\e F \d\e Y" }}</strong>.</p>
+    <dl class="comprobante">
+      <dt>Orden de compra</dt><dd>{{ pago.orden_compra }}</dd>
+      <dt>Monto</dt><dd>${{ pago.monto|intcomma }}</dd>
+      <dt>Código de autorización</dt><dd>{{ pago.codigo_autorizacion }}</dd>
+      {% if pago.tarjeta %}<dt>Tarjeta</dt><dd>**** {{ pago.tarjeta }}</dd>{% endif %}
+    </dl>
+    <a class="boton" href="{% url 'peliculas:catalogo' %}">Ir al catálogo</a>
+  {% elif pago and pago.estado == 'anulado' %}
+    <p class="eyebrow">PAGO ANULADO</p>
+    <h1>Cancelaste el pago</h1>
+    <p>No se realizó ningún cargo. Puedes intentarlo de nuevo cuando quieras.</p>
+    <a class="boton" href="{% url 'suscripciones:planes' %}">Volver a los planes</a>
+  {% elif pago %}
+    <p class="eyebrow">PAGO NO APROBADO</p>
+    <h1>No pudimos completar el pago</h1>
+    <p>El banco rechazó la transacción o hubo un problema de comunicación con Webpay. No se realizó ningún cargo.</p>
+    <a class="boton" href="{% url 'suscripciones:planes' %}">Intentar de nuevo</a>
+  {% else %}
+    <p class="eyebrow">PAGO NO ENCONTRADO</p>
+    <h1>No encontramos este pago</h1>
+    <a class="boton" href="{% url 'suscripciones:planes' %}">Volver a los planes</a>
+  {% endif %}
+</section>
+{% endblock %}

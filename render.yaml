@@ -1,0 +1,27 @@
+# Blueprint de Render: crea la base de datos PostgreSQL y el servicio web.
+# Uso: en Render > New > Blueprint > elegir este repositorio.
+# (También se puede crear todo a mano siguiendo la PPT 4; ver README_API.md.)
+databases:
+  - name: dreamworks-db
+    plan: free
+    databaseName: dreamworks
+    user: dreamworks
+
+services:
+  - type: web
+    name: dreamworks-api
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: gunicorn CallCenterGamer.wsgi:application
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: dreamworks-db
+          property: connectionString
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: WEB_CONCURRENCY
+        value: "2"

@@ -1,0 +1,21 @@
+meta {
+  name: Editar mi resena
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{baseUrl}}/api/resenas/1/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "comentario": "Editado por su autor"
+  }
+}

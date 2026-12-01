@@ -1,0 +1,15 @@
+meta {
+  name: Ver pelicula (requiere suscripcion)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/peliculas/1/ver/
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

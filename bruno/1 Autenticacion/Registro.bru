@@ -1,0 +1,21 @@
+meta {
+  name: Registro
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/registro/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "usuario": "cliente_demo",
+    "correo": "cliente@demo.cl",
+    "password": "Dreamworks2026!",
+    "nombre": "Cliente",
+    "apellido": "Demo"
+  }
+}

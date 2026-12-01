@@ -10,7 +10,10 @@ For the full list of settings and their values, see
 https://djangoproject.com
 """
 import os
+from datetime import timedelta
 from pathlib import Path
+
+import dj_database_url
 from django.core.exceptions import ImproperlyConfigured
 from decouple import config
 
@@ -61,10 +64,14 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.humanize',
     'rest_framework',
+    'rest_framework_simplejwt',
+    'guardian',
     'administracion',
     'online',
     'moduloPeliculas',
+    'suscripciones',
 ]
 
 MIDDLEWARE = [
@@ -103,12 +110,17 @@ WSGI_APPLICATION = 'CallCenterGamer.wsgi.application'
 # Database
 # https://djangoproject.com#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3', 
-        'NAME': BASE_DIR / 'db.sqlite3',
+# En Render se usa PostgreSQL a través de la variable DATABASE_URL.
+# En el computador local, si no existe DATABASE_URL, se sigue usando SQLite.
+if os.environ.get('DATABASE_URL'):
+    DATABASES = {'default': dj_database_url.config(conn_max_age=600)}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
     }
-}
 
 # Password validation
 # https://djangoproject.com#auth-password-validators
@@ -147,7 +159,10 @@ USE_TZ = True
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 STATICFILES_DIRS = [BASE_DIR / 'static'] if (BASE_DIR / 'static').exists() else []
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedStaticFilesStorage'
+STORAGES = {
+    'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+    'staticfiles': {'BACKEND': 'whitenoise.storage.CompressedStaticFilesStorage'},
+}
 
 # Default primary key field type
 # https://djangoproject.com#default-auto-field
@@ -155,6 +170,14 @@ STATICFILES_STORAGE = 'whitenoise.storage.CompressedStaticFilesStorage'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 AUTH_USER_MODEL = 'online.Usuario'
+
+# Autenticación: ModelBackend (usuario/contraseña) + Guardian (permisos por objeto)
+AUTHENTICATION_BACKENDS = [
+    'django.contrib.auth.backends.ModelBackend',
+    'guardian.backends.ObjectPermissionBackend',
+]
+# El proyecto maneja sus propios invitados; se desactiva el usuario anónimo de Guardian.
+ANONYMOUS_USER_NAME = None
 LOGIN_URL = 'Login'
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = 'Login'
@@ -163,6 +186,40 @@ LOGOUT_REDIRECT_URL = 'Login'
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
 CSRF_TRUSTED_ORIGINS = ['https://*.onrender.com']
+# Render entrega la app detrás de un proxy HTTPS.
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
+# ---------------------------------------------------------------------------
+# Django REST Framework + Simple JWT
+# ---------------------------------------------------------------------------
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+        'rest_framework.authentication.SessionAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticatedOrReadOnly',
+    ],
+    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
+    'PAGE_SIZE': 20,
+}
+
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=60),
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
+    'AUTH_HEADER_TYPES': ('Bearer',),
+}
+
+# ---------------------------------------------------------------------------
+# Webpay Plus (Transbank)
+# Por defecto se usan las credenciales públicas del ambiente de INTEGRACIÓN
+# (pruebas): no se cobra dinero real.
+# ---------------------------------------------------------------------------
+WEBPAY_COMMERCE_CODE = os.environ.get('WEBPAY_COMMERCE_CODE', '597055555532')
+WEBPAY_API_KEY = os.environ.get(
+    'WEBPAY_API_KEY', '579B532A7440BB0C9079DED94D31EA1615BACEB56610332264630D42D0A36B1C'
+)
+WEBPAY_BASE_URL = os.environ.get('WEBPAY_BASE_URL', 'https://webpay3gint.transbank.cl')
 
 OLLAMA_API_KEY = config('OLLAMA_API_KEY', default='ollama-local')
 OLLAMA_MODEL = config('OLLAMA_MODEL', default='llama3.2')

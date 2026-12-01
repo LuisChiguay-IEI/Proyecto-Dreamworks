@@ -16,6 +16,7 @@
       <nav aria-label="Navegación principal">
         <a href="{% url 'peliculas:catalogo' %}" class="nav-active">Inicio</a>
         <a href="#explorar">Películas</a>
+        <a href="{% url 'suscripciones:planes' %}">Planes</a>
         {% if user.is_authenticated %}
           {% if user.admin %}<a class="admin-nav-action" href="{% url 'peliculas:gestion' %}">Gestionar películas</a>{% endif %}{% if user.admin or user.tecnico %}<a {% if user.admin %}class="admin-nav-action"{% endif %} href="{% url 'administracion' %}">Centro de ayuda</a>{% else %}<a href="{% url 'inicio' user.pk %}">Centro de ayuda</a>{% endif %}
           {% if not user.es_invitado and not user.admin %}<a href="{% url 'peliculas:mi_lista' 'favoritos' %}">Favoritos ♡</a><a href="{% url 'peliculas:mi_lista' 'historial' %}">Historial</a>{% endif %}

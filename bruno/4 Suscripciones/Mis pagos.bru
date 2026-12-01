@@ -1,0 +1,15 @@
+meta {
+  name: Mis pagos
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/pagos/
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
