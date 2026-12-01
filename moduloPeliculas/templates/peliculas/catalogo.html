@@ -5,8 +5,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DreamWorks · Catálogo de películas</title>
-  <link rel="stylesheet" href="{% static 'peliculas/catalogo.css' %}?v=movil-24">
-  <script src="{% static 'peliculas/catalogo.js' %}" defer></script>
+  <link rel="stylesheet" href="{% static 'peliculas/catalogo.css' %}?v=vivo-25">
+  <script src="{% static 'peliculas/catalogo.js' %}?v=vivo-1" defer></script>
 </head>
 <body>
   <div class="catalog-ambience" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b><b></b><b></b><b></b></div>
@@ -43,14 +43,14 @@
           </form>
         </div>
         <nav class="genres" aria-label="Filtrar películas por género">
-          <a class="genre {% if not genero %}selected{% endif %}" href="?{% if q %}q={{ q|urlencode }}{% endif %}#explorar" {% if not genero %}aria-current="page"{% endif %}>✦ Todas</a>
-          {% for valor,nombre in generos %}<a class="genre {% if genero == valor %}selected{% endif %}" href="?genero={{ valor|urlencode }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}#explorar" {% if genero == valor %}aria-current="page"{% endif %}>{{ nombre }}</a>{% endfor %}
+          <a class="genre {% if not genero %}selected{% endif %}" data-genero="" href="?{% if q %}q={{ q|urlencode }}{% endif %}#explorar" {% if not genero %}aria-current="page"{% endif %}>✦ Todas</a>
+          {% for valor,nombre in generos %}<a data-genero="{{ valor }}" class="genre {% if genero == valor %}selected{% endif %}" href="?genero={{ valor|urlencode }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}#explorar" {% if genero == valor %}aria-current="page"{% endif %}>{{ nombre }}</a>{% endfor %}
         </nav>
         <div class="carousel-wrap">
           <button class="carousel-arrow prev" type="button" data-carousel="prev" aria-label="Películas anteriores">‹</button>
           <div class="carousel" id="carousel" tabindex="0" aria-label="Películas disponibles">
             {% for pelicula in peliculas %}
-            <article class="movie">
+            <article class="movie" data-titulo="{{ pelicula.nombre|lower }} {{ pelicula.resena|lower|truncatechars:200 }}" data-genero="{{ pelicula.genero }}">
               <a href="{% url 'peliculas:detalle' pelicula.pk %}" class="movie-link">
                 <div class="movie-art {% if not pelicula.cartel_url %}movie-art-placeholder{% endif %}">
                   {% if pelicula.cartel_url %}<img src="{{ pelicula.cartel_url }}" alt="Afiche de {{ pelicula.nombre }}" loading="lazy">{% else %}<span aria-hidden="true">✦</span>{% endif %}
@@ -59,6 +59,7 @@
               </a>
             </article>
             {% empty %}<p class="empty">No encontramos películas. Prueba otra búsqueda o categoría.</p>{% endfor %}
+            <p class="empty" id="sin-resultados" hidden>No encontramos películas. Prueba otra búsqueda o categoría.</p>
           </div>
           <button class="carousel-arrow next" type="button" data-carousel="next" aria-label="Películas siguientes">›</button>
         </div>

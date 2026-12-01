@@ -163,15 +163,22 @@ def favorito(request, pk):
         return redirect('Register')
     pelicula = get_object_or_404(Pelicula, pk=pk)
     accion = request.POST.get('accion')
+    # Desde JavaScript (fetch) se responde JSON y la página no se recarga.
+    en_vivo = request.headers.get('x-requested-with') == 'fetch'
     if accion == 'agregar':
         Favorito.objects.get_or_create(usuario=request.user, pelicula=pelicula)
-        messages.success(request, 'Película agregada a favoritos.')
+        if not en_vivo:
+            messages.success(request, 'Película agregada a favoritos.')
     elif accion == 'quitar':
         Favorito.objects.filter(usuario=request.user, pelicula=pelicula).delete()
-        messages.success(request, 'Película quitada de favoritos.')
+        if not en_vivo:
+            messages.success(request, 'Película quitada de favoritos.')
     else:
         from django.http import HttpResponseBadRequest
         return HttpResponseBadRequest('Acción no válida.')
+    if en_vivo:
+        from django.http import JsonResponse
+        return JsonResponse({'favorita': accion == 'agregar'})
     if request.POST.get('origen') == 'favoritos':
         return redirect('peliculas:mi_lista', seccion='favoritos')
     return redirect('peliculas:detalle', pk=pelicula.pk)

@@ -1095,3 +1095,6 @@ footer {
     .nav nav::-webkit-scrollbar { display: none }
     .nav nav > * { flex: none; white-space: nowrap }
 }
+
+/* Filtro instantáneo */
+.movie[hidden], .empty[hidden] { display: none !important }
