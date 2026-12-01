@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DreamWorks · Catálogo de películas</title>
-  <link rel="stylesheet" href="{% static 'peliculas/catalogo.css' %}?v=chips-27">
+  <link rel="stylesheet" href="{% static 'peliculas/catalogo.css' %}?v=perfil-28">
   <script src="{% static 'peliculas/catalogo.js' %}?v=vivo-1" defer></script>
 </head>
 <body>
@@ -20,12 +20,20 @@
         {% if user.is_authenticated %}
           {% if user.admin %}<a class="admin-nav-action" href="{% url 'peliculas:gestion' %}">Gestionar películas</a>{% endif %}{% if user.admin or user.tecnico %}<a {% if user.admin %}class="admin-nav-action"{% endif %} href="{% url 'administracion' %}">Centro de ayuda</a>{% else %}<a href="{% url 'inicio' user.pk %}">Centro de ayuda</a>{% endif %}
           {% if not user.es_invitado and not user.admin %}<a href="{% url 'peliculas:mi_lista' 'favoritos' %}">Favoritos ♡</a><a href="{% url 'peliculas:mi_lista' 'historial' %}">Historial</a>{% endif %}
-          <span class="profile">{{ user.nombre|default:user.usuario }} · {{ user.perfil }}</span><form method="post" action="{% url 'Logout' %}" class="nav-logout">{% csrf_token %}<button type="submit">Cerrar sesión</button></form>
         {% else %}
           <a href="{% url 'index' %}">Centro de ayuda</a>
-          <a class="profile login-glow" href="{% url 'Login' %}">Iniciar sesión</a>
+          <a class="login-glow" href="{% url 'Login' %}">Iniciar sesión</a>
         {% endif %}
       </nav>
+      {% if user.is_authenticated %}
+      <div class="perfil-nav perfil-{{ user.tema }}">
+        <span class="perfil-avatar" title="{{ user.perfil }}" aria-hidden="true">{{ user.nombre|default:user.usuario|slice:":1"|upper }}<span class="perfil-luna"></span></span>
+        <div class="perfil-texto">
+          <span class="perfil-nombre">{{ user.nombre|default:user.usuario }} <span class="perfil-tipo">{{ user.perfil }}</span></span>
+          <form method="post" action="{% url 'Logout' %}" class="perfil-salir">{% csrf_token %}<button type="submit">Cerrar sesión</button></form>
+        </div>
+      </div>
+      {% endif %}
     </header>
     <main>
       <section class="hero" aria-label="Bienvenidos a DreamWorks">
