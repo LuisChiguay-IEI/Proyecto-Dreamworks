@@ -1,6 +1,6 @@
 # DreamWorks Streaming · API REST
 
-Evaluación N° 4 · Programación Back End · Integrantes: Tomás Aránguiz y Luis Chiguay
+Evaluación N° 4 · Programación Back End · Autor: Luis Chiguay
 
 ## Enlaces para revisar
 
