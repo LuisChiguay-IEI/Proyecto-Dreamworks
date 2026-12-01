@@ -1125,9 +1125,20 @@ footer {
 .nav-logout button { cursor: pointer }
 .nav-logout button:hover { border-color: #a9e4ff; box-shadow: 0 0 14px #66bfff77; transform: translateY(-2px) }
 .nav nav a.admin-nav-action { border-color: #53779c; background: #10213e }
+.nav .logo { flex: none }
+.nav nav {
+    /* nunca se sale del recuadro: si no cabe, se desliza */
+    min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 14px 16px; margin: -14px -16px
+}
+.nav nav::-webkit-scrollbar { display: none }
+.nav nav > * { flex: none }
+@media (max-width: 1700px) { .nav nav .profile { display: none } }
+@media (max-width: 1400px) {
+    .nav nav { gap: 6px }
+    .nav nav a, .nav-logout button { padding: 7px 13px; font-size: 13px }
+}
 @media (max-width: 1150px) {
-    .nav nav a, .nav nav .profile, .nav-logout button { padding: 7px 12px; font-size: 13px }
-    .nav nav .profile { display: none }
+    .nav nav a, .nav-logout button { padding: 6px 11px; font-size: 12.5px }
 }
 @media (max-width: 700px) {
     .nav nav { gap: 6px }
