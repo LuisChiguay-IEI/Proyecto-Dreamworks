@@ -15,7 +15,7 @@
     <div class="heroe-contenido">
       <h1 id="titulo-heroe">Historias para soñar, sin límites</h1>
       <p class="heroe-texto">Shrek, Chimuelo, Po y todos tus mundos favoritos de DreamWorks en un solo lugar.</p>
-      <p class="heroe-precio">{% if planes %}Planes desde ${{ planes.0.precio|intcomma }} al mes. {% endif %}Cancela cuando quieras.</p>
+      <p class="heroe-precio">{% if planes %}Desde ${{ planes.0.precio|intcomma }} al mes, o menos con el plan anual. {% endif %}Cancela cuando quieras.</p>
       <div class="heroe-acciones">
         <a class="btn btn-luz btn-grande" href="#planes">Ver planes</a>
         <a class="btn btn-borde btn-grande" href="{% url 'Login' %}">Iniciar sesión</a>
@@ -67,7 +67,7 @@
   <section class="seccion" id="planes" aria-labelledby="titulo-planes">
     <div class="contenedor">
       <h2 id="titulo-planes">Elige tu plan</h2>
-      <p class="seccion-intro">Todos los planes incluyen el catálogo completo. Solo cambian la calidad y las pantallas.</p>
+      <p class="seccion-intro">Todos los planes incluyen lo mismo. Mientras más meses pagas, más ahorras.</p>
       {% include 'suscripciones/_planes_grid.html' %}
     </div>
   </section>
@@ -77,7 +77,7 @@
       <h2 id="titulo-faq">Preguntas frecuentes</h2>
       <div class="faq">
         <details><summary>¿Qué es DreamWorks streaming?</summary><p>Es el lugar para ver las películas de DreamWorks cuando quieras: Shrek, Cómo entrenar a tu dragón, Kung Fu Panda, Madagascar y más. Además tienes favoritos, historial y un centro de ayuda con atención del equipo.</p></details>
-        <details><summary>¿Cuánto cuesta?</summary><p>Hay tres planes mensuales: Básico, Estándar y Premium. Pagas 30 días a la vez con Webpay, sin contratos.</p></details>
+        <details><summary>¿Cuánto cuesta?</summary><p>El plan Mensual cuesta $4.990. El Trimestral y el Anual dan el mismo acceso con descuento por pagar más meses de una vez. Pagas con Webpay, sin contratos.</p></details>
         <details><summary>¿Cómo me suscribo?</summary><p>Crea tu cuenta, elige un plan y paga con Webpay. Al aprobarse el pago entras directo al catálogo.</p></details>
         <details><summary>Ya tengo cuenta, pero no suscripción</summary><p>Inicia sesión y te llevaremos a los planes para activar tu acceso. Tu cuenta, tus favoritos y tus consultas se mantienen.</p></details>
         <details><summary>¿Puedo cancelar?</summary><p>Sí. Cancelas la renovación desde tu suscripción y mantienes el acceso hasta el último día pagado.</p></details>

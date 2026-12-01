@@ -37,7 +37,7 @@ class PeliculaViewSet(viewsets.ModelViewSet):
             'pelicula': pelicula.nombre,
             'reproduccion_autorizada': True,
             'plan': suscripcion.plan.nombre if suscripcion else 'Administrador',
-            'calidad': suscripcion.plan.calidad if suscripcion else '4K',
+            'acceso_hasta': suscripcion.fecha_fin if suscripcion else None,
             'stream_url': f'/peliculas/{pelicula.pk}/',
         })
 

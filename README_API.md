@@ -79,7 +79,7 @@ Base: `http://127.0.0.1:8000` en local o `https://TU-APP.onrender.com` en Render
 ### Planes, suscripciones y pagos
 | Método | Ruta | Auth | Descripción |
 |---|---|---|---|
-| GET | `/api/planes/` | — | Planes Básico, Estándar y Premium |
+| GET | `/api/planes/` | — | Planes Mensual ($4.990), Trimestral ($13.490) y Anual ($47.900), con su ahorro |
 | POST | `/api/suscripciones/` | JWT | `{"plan": 2}` crea la suscripción e **inicia el pago en Webpay** |
 | GET | `/api/suscripciones/` | JWT | Mis suscripciones (filtradas por Guardian `view_suscripcion`) |
 | GET | `/api/suscripciones/actual/` | JWT | Suscripción vigente (404 si no hay) |
@@ -90,8 +90,8 @@ Ejemplo de respuesta de `POST /api/suscripciones/`:
 
 ```json
 {
-  "suscripcion": {"id": 7, "estado": "pendiente", "plan": {"nombre": "Estándar", "precio": 7490}},
-  "pago": {"id": 7, "monto": 7490, "orden_compra": "DW3F9A...", "estado": "iniciado"},
+  "suscripcion": {"id": 7, "estado": "pendiente", "plan": {"nombre": "Trimestral", "precio": 13490}},
+  "pago": {"id": 7, "monto": 13490, "orden_compra": "DW3F9A...", "estado": "iniciado"},
   "webpay": {
     "token": "01ab...",
     "url": "https://webpay3gint.transbank.cl/webpayserver/initTransaction",
@@ -109,7 +109,7 @@ Cliente ──POST /api/suscripciones/──▶ Django ──POST /transactions�
         ◀────── checkout_url ──────── Django ◀──── token + url ─────
 Navegador ──▶ formulario de pago de Webpay (tarjeta de prueba)
 Transbank ──▶ /pagos/webpay/retorno/?token_ws=...  ──PUT /transactions/{token}──▶ Transbank
-Django: si response_code = 0 → pago "aprobado" y suscripción "activa" por 30 días
+Django: si response_code = 0 → pago "aprobado" y suscripción "activa" por los días del plan (30, 90 o 365)
 ```
 
 Casos que se manejan al volver de Webpay: pago aprobado, pago rechazado, pago anulado por el usuario (`TBK_TOKEN`) y tiempo agotado (`TBK_ORDEN_COMPRA` sin token). Recargar la página de retorno no vuelve a confirmar el pago.

@@ -4,12 +4,16 @@
   <article class="plan {% if plan.pk == plan_elegido or not plan_elegido and forloop.counter == 2 %}plan-destacado{% endif %}">
     {% if plan.pk == plan_elegido %}<span class="plan-etiqueta">Tu elección</span>{% elif not plan_elegido and forloop.counter == 2 %}<span class="plan-etiqueta">El más elegido</span>{% endif %}
     <h3>{{ plan.nombre }}</h3>
-    <p class="plan-precio">${{ plan.precio|intcomma }} <small>al mes</small></p>
+    <p class="plan-precio">${{ plan.precio|intcomma }}</p>
+    <p class="plan-periodo">
+      {% if plan.meses == 1 %}cada mes{% else %}por {{ plan.meses }} meses · ${{ plan.precio_mensual|intcomma }} al mes{% endif %}
+    </p>
+    {% if plan.ahorro %}<p class="plan-ahorro">Ahorras {{ plan.ahorro }}%</p>{% endif %}
     <p class="plan-desc">{{ plan.descripcion }}</p>
     <ul>
-      <li>Calidad {{ plan.get_calidad_display }}</li>
-      <li>{{ plan.pantallas }} pantalla{{ plan.pantallas|pluralize }} a la vez</li>
-      <li>Catálogo completo, favoritos e historial</li>
+      <li>{{ plan.duracion_dias }} días de acceso completo</li>
+      <li>Todo el catálogo DreamWorks</li>
+      <li>Favoritos e historial</li>
       <li>Centro de ayuda incluido</li>
     </ul>
     {% if user.is_authenticated %}

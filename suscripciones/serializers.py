@@ -4,9 +4,13 @@ from .models import Pago, Plan, Suscripcion
 
 
 class PlanSerializer(serializers.ModelSerializer):
+    meses = serializers.IntegerField(read_only=True)
+    precio_mensual = serializers.IntegerField(read_only=True)
+    ahorro = serializers.IntegerField(read_only=True, help_text='Porcentaje de ahorro frente al plan mensual')
+
     class Meta:
         model = Plan
-        fields = ['id', 'nombre', 'descripcion', 'precio', 'duracion_dias', 'calidad', 'pantallas', 'activo']
+        fields = ['id', 'nombre', 'descripcion', 'precio', 'duracion_dias', 'meses', 'precio_mensual', 'ahorro', 'activo']
 
 
 class SuscripcionSerializer(serializers.ModelSerializer):

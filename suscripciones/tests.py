@@ -28,7 +28,7 @@ class ApiStreamingTests(TestCase):
             duracion=90, sala=1, fecha_exhibicion=date(2026, 12, 1), hora_exhibicion=time(18, 0),
             valor_ticket=4990,
         )
-        self.plan = Plan.objects.get(nombre='Estándar')
+        self.plan = Plan.objects.get(nombre='Trimestral')
 
     def cliente(self, usuario):
         c = APIClient()

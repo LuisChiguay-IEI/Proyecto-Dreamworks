@@ -25,6 +25,24 @@ class Plan(models.Model):
     def __str__(self):
         return f'{self.nombre} (${self.precio:,})'.replace(',', '.')
 
+    @property
+    def meses(self):
+        """Meses que cubre el plan (30 días = 1, 90 = 3, 365 = 12)."""
+        return max(1, round(self.duracion_dias / 30.4))
+
+    @property
+    def precio_mensual(self):
+        return round(self.precio / self.meses)
+
+    @property
+    def ahorro(self):
+        """Porcentaje que se ahorra frente a pagar el plan mensual cada mes."""
+        base = Plan.objects.filter(activo=True, duracion_dias__lte=31).order_by('precio').first()
+        if base is None or self.meses == 1:
+            return 0
+        normal = base.precio * self.meses
+        return max(0, round((normal - self.precio) * 100 / normal))
+
 
 class Suscripcion(models.Model):
     ESTADO_CHOICES = [
